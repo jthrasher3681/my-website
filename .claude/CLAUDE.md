@@ -107,7 +107,8 @@ easy and honest. In every session on this repository:
 - **A green check proves one thing.** When a decision rests on a passing
   check, say in one clause what it did not prove. Example: a clean
   `tools/public-check.sh` means no known pattern matched, not that nothing
-  private is in the change, so read the diff as well.
+  private is in the change, so read the diff as well. A test written with
+  the same mistake as the work still passes.
 - **Evidence before summary.** Read the raw output, the rendered page or an
   agent's raw return before any summary. Before anything goes to a customer or
   onto the site, recheck the prices, quantities, dates, names and claims it
@@ -116,9 +117,10 @@ easy and honest. In every session on this repository:
   or claim published on the site, and anything with legal or listing-rule
   weight gets a fresh-context review before it goes out, given the source
   files, not a summary.
-- **One thing not checked.** Work that leads to a decision or goes to other
-  people names the most important thing not checked; when it matters, ask
-  John for a real look.
+- **Decisions made, one thing not checked.** Work that leads to a decision
+  or goes to other people lists the decisions Claude made for John (defaults,
+  scope, a requirement it reinterpreted) and names the most important thing
+  not checked; when it matters, ask John for a real look.
 - **Record the miss.** When John or a check catches a Claude mistake, the why
   goes the same day into a test (for example a public-check pattern) or into
   these notes; a hook only with John's yes.
