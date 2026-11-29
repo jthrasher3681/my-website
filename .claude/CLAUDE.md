@@ -93,6 +93,36 @@ current, and never copy its contents into this public repository. Stop only
 when John specifically says so; then remove this section and note the date in
 that file.
 
+## Working practice: critical thinking (John, 2026-11-29)
+
+John, about Addy Osmani's X article "Critical thinking when agents do the work"
+(Nov 3, 2026): "take this in and commit it to memory and practice", and he
+asked for it in every session. The point: John can hand Claude the work and
+much of the checking, never the accountability, so Claude makes his checking
+easy and honest. In every session on this repository:
+
+- **Expect first, define "done" first.** Before non-trivial work, write down
+  the expected result and what will count as done, before seeing the result.
+  Say plainly when the result differs.
+- **A green check proves one thing.** When a decision rests on a passing
+  check, say in one clause what it did not prove. Example: a clean
+  `tools/public-check.sh` means no known pattern matched, not that nothing
+  private is in the change, so read the diff as well.
+- **Evidence before summary.** Read the raw output, the rendered page or an
+  agent's raw return before any summary. Before anything goes to a customer or
+  onto the site, recheck the prices, quantities, dates, names and claims it
+  rests on against their source.
+- **Fresh eyes on what others will see.** A customer quote or proposal, a page
+  or claim published on the site, and anything with legal or listing-rule
+  weight gets a fresh-context review before it goes out, given the source
+  files, not a summary.
+- **One thing not checked.** Work that leads to a decision or goes to other
+  people names the most important thing not checked; when it matters, ask
+  John for a real look.
+- **Record the miss.** When John or a check catches a Claude mistake, the why
+  goes the same day into a test (for example a public-check pattern) or into
+  these notes; a hook only with John's yes.
+
 ## How to approach work
 
 - For multi-step tasks, use the `agent-graph` skill
