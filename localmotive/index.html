@@ -82,6 +82,7 @@
     .btn-ghost { border-color: var(--line); background: var(--surface); }
     .btn-ghost:hover { border-color: var(--ink-mute); }
     .btn-sm { padding: 8px 14px; font-size: 0.88rem; }
+    @media (max-width: 340px) { .btn-sm { padding: 8px 10px; font-size: 0.82rem; } .brand { gap: 8px; } }
 
     /* Hero */
     .hero { padding: 72px 0 56px; }
@@ -211,6 +212,7 @@
     footer { padding: 36px 0 48px; color: var(--ink-mute); font-size: 0.88rem; }
     .foot-note { margin-top: 14px; max-width: 70ch; }
     .foot-note a { text-decoration: underline; }
+    footer a[href^="tel:"] { text-decoration: underline; }
     .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
       .form-embed { padding: 8px; }
     .form-embed iframe { display: block; width: 100%; min-height: 900px; }
@@ -476,7 +478,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span id="yr"></span> Local Motive · Montgomery, Alabama · 334-414-2810</span>
+      <span>© <span id="yr"></span> Local Motive · Montgomery, Alabama · <a href="tel:+13344142810">334-414-2810</a></span>
       <a href="#audit">Free profile check →</a>
     </div>
     <p class="wrap foot-note">Google Business Profile is free from Google. Our prices are for our work. Google explains what to expect in <a href="https://support.google.com/business/answer/7163406" rel="noopener">its guide to working with a third party</a>.</p>
