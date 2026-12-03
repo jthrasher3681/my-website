@@ -134,6 +134,17 @@ easy and honest. In every session on this repository:
   Check every proposed test's pass and kill lines against the base rates it
   cites: a plan set cold-email targets 10 to 70 times the reply rate it quoted,
   so its kill line would have fired whatever the real demand.
+- **Business-idea plans (misses recorded 2026-12-03, round 2).** Size a test on
+  the sourced rate and show a generous assumption only as upside: a plan used an
+  unsourced 1-in-3 positive-reply share where a sourced 14.1% existed, so its test
+  needed about 5x demand to pass. A quote check that compares a value with a quote
+  the same model wrote proves nothing; check quotes against stored raw source text
+  (WebFetch paraphrases). Before proposing cold email, check what John's rules
+  allow: CAN-SPAM needs a postal address in every email, and a virtual mailbox
+  needs USPS Form 1583 signed in person or on live video; Google Workspace's use
+  policy forbids unsolicited mass solicitation; the Gmail connector cannot send
+  from an alias. Fencing connectors per scheduled task does not fence API keys
+  saved on a cloud environment: the proxy adds them to every session there.
 
 ## How to approach work
 
