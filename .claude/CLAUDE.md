@@ -149,8 +149,16 @@ easy and honest. In every session on this repository:
 - **Don't turn an inference into John's rule (miss recorded 2026-12-03).** For
   four rounds Claude treated cold email as against John's rules when he had only
   ruled out calls, and accepted about 65% autonomy against his "at or near 100%"
-  without asking. When a constraint is inferred, or a requirement cannot be met,
-  put it to John as a question instead of deciding it for him.
+  without asking. Two more readings were later filed as his rules: "no calls
+  ever" (his answer may have ruled out selling to his route, not calls) and "no
+  single-location local businesses" (Claude's reading). When a constraint is
+  inferred, or a requirement cannot be met, put it to John as a question instead
+  of deciding it for him, and quote his words, not Claude's paraphrase.
+- **Research that only checks one way (miss recorded 2026-12-03).** Every
+  fact-checker was told to refute; all 19 scores fell and none rose. Give each
+  finalist an advocate pass too. Use a base-rate source's segment figures (Belkins'
+  0.45% cold-email average hides government 1.21% and education 1.37%, shown only
+  in a chart image). Judge every option on one yardstick with the same costs.
 
 ## How to approach work
 
