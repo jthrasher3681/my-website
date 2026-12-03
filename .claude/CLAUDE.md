@@ -124,6 +124,16 @@ easy and honest. In every session on this repository:
 - **Record the miss.** When John or a check catches a Claude mistake, the why
   goes the same day into a test (for example a public-check pattern) or into
   these notes; a hook only with John's yes.
+- **Briefing agents (misses recorded 2026-12-03).** Give subagents rules that
+  can all be followed at once: a brief that asked for home-state tax research
+  but forbade the state's name in searches led agents to send the state's name
+  anyway (nothing else about John). Decide up front which generic terms may go
+  out. When a brief lists John's assets, also ask for options that do not
+  depend on them: an asset list anchored a business-ideas run on one niche, so
+  one unchecked fact (his employment terms) could sink most of the shortlist.
+  Check every proposed test's pass and kill lines against the base rates it
+  cites: a plan set cold-email targets 10 to 70 times the reply rate it quoted,
+  so its kill line would have fired whatever the real demand.
 
 ## How to approach work
 
