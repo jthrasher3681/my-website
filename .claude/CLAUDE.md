@@ -139,12 +139,18 @@ easy and honest. In every session on this repository:
   unsourced 1-in-3 positive-reply share where a sourced 14.1% existed, so its test
   needed about 5x demand to pass. A quote check that compares a value with a quote
   the same model wrote proves nothing; check quotes against stored raw source text
-  (WebFetch paraphrases). Before proposing cold email, check what John's rules
-  allow: CAN-SPAM needs a postal address in every email, and a virtual mailbox
-  needs USPS Form 1583 signed in person or on live video; Google Workspace's use
-  policy forbids unsolicited mass solicitation; the Gmail connector cannot send
-  from an alias. Fencing connectors per scheduled task does not fence API keys
-  saved on a cloud environment: the proxy adds them to every session there.
+  (WebFetch paraphrases). Cold email facts: CAN-SPAM needs a postal address in
+  every email, and a registered USPS PO box counts (16 CFR 316.2(p)); a virtual
+  mailbox instead needs USPS Form 1583 signed in person or on live video; Google
+  Workspace's use policy forbids unsolicited mass solicitation; the Gmail
+  connector cannot send from an alias. Fencing connectors per scheduled task does
+  not fence API keys saved on a cloud environment: the proxy adds them to every
+  session there.
+- **Don't turn an inference into John's rule (miss recorded 2026-12-03).** For
+  four rounds Claude treated cold email as against John's rules when he had only
+  ruled out calls, and accepted about 65% autonomy against his "at or near 100%"
+  without asking. When a constraint is inferred, or a requirement cannot be met,
+  put it to John as a question instead of deciding it for him.
 
 ## How to approach work
 
