@@ -156,7 +156,9 @@ easy and honest. In every session on this repository:
   ever" (his answer may have ruled out selling to his route, not calls) and "no
   single-location local businesses" (Claude's reading). When a constraint is
   inferred, or a requirement cannot be met, put it to John as a question instead
-  of deciding it for him, and quote his words, not Claude's paraphrase.
+  of deciding it for him, and quote his words, not Claude's paraphrase. Asked on
+  2026-12-03 whether selling "by myself" includes calls with buyers who ask to
+  talk, John answered "One yes": calls are fine.
 - **Research that only checks one way (miss recorded 2026-12-03).** Every
   fact-checker was told to refute; all 19 scores fell and none rose. Give each
   finalist an advocate pass too. Use a base-rate source's segment figures (Belkins'
