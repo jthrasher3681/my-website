@@ -145,7 +145,10 @@ easy and honest. In every session on this repository:
   Workspace's use policy forbids unsolicited mass solicitation; the Gmail
   connector cannot send from an alias. Fencing connectors per scheduled task does
   not fence API keys saved on a cloud environment: the proxy adds them to every
-  session there.
+  session there. A pass line must be something a real buyer is allowed to do: a
+  round-6 plan required a 50% deposit from public bodies, some of which are barred
+  from paying in advance (New Mexico's procurement code), so accept a purchase
+  order too.
 - **Don't turn an inference into John's rule (miss recorded 2026-12-03).** For
   four rounds Claude treated cold email as against John's rules when he had only
   ruled out calls, and accepted about 65% autonomy against his "at or near 100%"
