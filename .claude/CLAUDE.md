@@ -148,7 +148,13 @@ easy and honest. In every session on this repository:
   session there. A pass line must be something a real buyer is allowed to do: a
   round-6 plan required a 50% deposit from public bodies, some of which are barred
   from paying in advance (New Mexico's procurement code), so accept a purchase
-  order too.
+  order too. On 2026-12-04 an agent's final output wrote the deposit-only line
+  again although its brief gave the purchase-order option: check agent output
+  against rules already fixed. The same day, a ramp model Claude sent John used
+  an unsourced 0.5x second-email reply rate and an estimated 20,000-official
+  list as its central case; the sourced 0.3x and a 16,000 sample count cut
+  year 7 from about $1,240 to about $800 a month. Every input in a central case
+  needs a source or a label saying it is assumed.
 - **Don't turn an inference into John's rule (miss recorded 2026-12-03).** For
   four rounds Claude treated cold email as against John's rules when he had only
   ruled out calls, and accepted about 65% autonomy against his "at or near 100%"
