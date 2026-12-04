@@ -158,6 +158,10 @@ easy and honest. In every session on this repository:
   against the plan's own conditions: the 16,000 count included school districts
   the plan's conditions would mostly not email; the well-matched list (about
   6,500) cut year 7 to about $830, and a fresh reviewer, not Claude, caught it.
+  A model must enforce the plan's own limits: the ramp model let second emails
+  repeat without limit, and when Claude added a limit it read the source's
+  "stop at two" as two second emails, when the source counts every attempt
+  (one second email). Reviewers caught both; year 7 fell to about $330-960.
 - **Don't turn an inference into John's rule (miss recorded 2026-12-03).** For
   four rounds Claude treated cold email as against John's rules when he had only
   ruled out calls, and accepted about 65% autonomy against his "at or near 100%"
