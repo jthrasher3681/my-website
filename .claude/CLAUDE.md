@@ -154,7 +154,10 @@ easy and honest. In every session on this repository:
   an unsourced 0.5x second-email reply rate and an estimated 20,000-official
   list as its central case; the sourced 0.3x and a 16,000 sample count cut
   year 7 from about $1,240 to about $800 a month. Every input in a central case
-  needs a source or a label saying it is assumed.
+  needs a source or a label saying it is assumed. Also check each central input
+  against the plan's own conditions: the 16,000 count included school districts
+  the plan's conditions would mostly not email; the well-matched list (about
+  6,500) cut year 7 to about $830, and a fresh reviewer, not Claude, caught it.
 - **Don't turn an inference into John's rule (miss recorded 2026-12-03).** For
   four rounds Claude treated cold email as against John's rules when he had only
   ruled out calls, and accepted about 65% autonomy against his "at or near 100%"
