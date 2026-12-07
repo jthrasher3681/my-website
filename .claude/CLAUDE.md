@@ -54,14 +54,19 @@ Rules:
 
 ## Which session is this? (John, 2026-11-27)
 
-John works in three sessions and sometimes starts work in the wrong one. He
+John works in four sessions and sometimes starts work in the wrong one. He
 asked for a tripwire in each of them:
 
 - **1 · HEDGE FUND (trading)**: investing and markets.
+- **Hedgefund research** (added 2026-12-07): research on investing and
+  markets. It has the alpha-screener repository attached.
 - **2 · LOCAL MOTIVE (Google biz) + website**: the Local Motive service (the
   Google Business Profile work), its business cards and this website. These
   belong together in one session.
 - **3 · SALES**: his sales work.
+
+John has not yet said how work divides between the two hedge fund sessions.
+Until he does, neither one raises the tripwire for the other's investing work.
 
 Find out which session you are from the session's own title (ask for this
 session's details if you have a tool for it; otherwise ask John once). When
