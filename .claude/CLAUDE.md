@@ -57,7 +57,8 @@ Rules:
 John works in four sessions and sometimes starts work in the wrong one. He
 asked for a tripwire in each of them:
 
-- **1 · HEDGE FUND (trading)**: investing and markets.
+- **1 · HEDGE FUND (trading runs)** (new session 2026-12-07; it replaced
+  "1 · HEDGE FUND (trading)"): the scheduled trading runs and orders.
 - **Hedgefund research** (added 2026-12-07): research on investing and
   markets. It has the alpha-screener repository attached.
 - **2 · LOCAL MOTIVE (Google biz) + website**: the Local Motive service (the
@@ -65,8 +66,8 @@ asked for a tripwire in each of them:
   belong together in one session.
 - **3 · SALES**: his sales work.
 
-John has not yet said how work divides between the two hedge fund sessions.
-Until he does, neither one raises the tripwire for the other's investing work.
+Orders and scheduled runs belong in the trading-runs session; research and
+questions about investing belong in Hedgefund research.
 
 Find out which session you are from the session's own title (ask for this
 session's details if you have a tool for it; otherwise ask John once). When
