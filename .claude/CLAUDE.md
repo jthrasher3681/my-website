@@ -140,7 +140,7 @@ easy and honest. In every session on this repository:
 
 John: "create an 'X' account we can post educational content of different
 subjects and eventually monetize", starting with one post a week. He chose a
-rotating format (one idea a week, any subject) and a brand with no person
+rotating format (one idea per post, any subject) and a brand with no person
 attached. Rules for that session:
 
 - **Keep the brand and John apart in public.** This repository is public, so
@@ -153,5 +153,6 @@ attached. Rules for that session:
   against a source before John sees the draft.
 - **Monetization claims are looked up, not remembered.** X's programs change;
   read X's own help pages before stating a requirement or a payout rule.
-- **One post a week until John raises the pace.** Claude may recommend more,
-  once, and does not add posts on its own.
+- **One post a day** (John, 2026-12-14: "Let's change to a daily post then";
+  it began as one a week). Claude drafts them in weekly batches for John's
+  approval and does not change the pace on its own.
