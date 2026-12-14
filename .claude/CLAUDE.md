@@ -54,7 +54,7 @@ Rules:
 
 ## Which session is this? (John, 2026-11-27)
 
-John works in three sessions and sometimes starts work in the wrong one. He
+John works in four sessions and sometimes starts work in the wrong one. He
 asked for a tripwire in each of them:
 
 - **1 · HEDGE FUND (trading)**: investing and markets.
@@ -62,6 +62,8 @@ asked for a tripwire in each of them:
   Google Business Profile work), its business cards and this website. These
   belong together in one session.
 - **3 · SALES**: his sales work.
+- **4 · X ACCOUNT (educational posts)**: the educational X account (added
+  2026-12-14): its posts, name, growth and monetization.
 
 Find out which session you are from the session's own title (ask for this
 session's details if you have a tool for it; otherwise ask John once). When
@@ -133,3 +135,23 @@ easy and honest. In every session on this repository:
 - For small tasks, just do them and verify them.
 - A light version for Claude Cowork is in `.claude/cowork/agent-graph-lite/`.
   The user uploads it as a skill in the Claude app; it is not used here.
+
+## Session 4: the educational X account (John, 2026-12-14)
+
+John: "create an 'X' account we can post educational content of different
+subjects and eventually monetize", starting with one post a week. He chose a
+rotating format (one idea a week, any subject) and a brand with no person
+attached. Rules for that session:
+
+- **Keep the brand and John apart in public.** This repository is public, so
+  the account's name, handle and email are never written here, and nothing
+  posted on the account names John, his businesses or this site.
+- **Drafts only.** Claude writes and schedules for approval; nothing is posted
+  or published on the account without John's yes to that post.
+- **Original and checked.** Every post is original writing (X pays only for
+  original content), and each fact, figure, date and quote in it is checked
+  against a source before John sees the draft.
+- **Monetization claims are looked up, not remembered.** X's programs change;
+  read X's own help pages before stating a requirement or a payout rule.
+- **One post a week until John raises the pace.** Claude may recommend more,
+  once, and does not add posts on its own.
