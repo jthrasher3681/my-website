@@ -225,6 +225,56 @@ dialog .modes{margin:18px 0}
  .recap{padding:14px 0}.recap>div{padding:0 3%;font-size:12px}.recap strong{font-size:32px}.meters{grid-template-columns:1fr;padding:16px;gap:18px}.drill-room{padding:12px}
 }
 @media(max-width:380px){.mix{gap:8px}.mix label{font-size:11px}.hero h1{font-size:32px}.panel{padding:12px}.steps button{padding:9px 5px}}
+
+/* Long-form studies */
+.feature {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-top:16px;padding:13px 18px;border-radius:9px;border:1px solid #d8c5a3;background:#f4e8cf;color:#69321d}
+.feature span,.feature strong{display:flex;align-items:center;gap:9px}
+.feature span{font:600 22px/1.1 var(--serif)}
+.feature span svg{color:var(--accent);width:24px;height:24px}
+.feature strong{font-size:13px;font-weight:600}
+.feature:hover{background:#efddbb}
+.guide{padding:18px 24px 20px;background:var(--deep);color:#fffdf4}
+.guide .eyebrow{margin-bottom:0}
+.guide progress{display:block;background:#ffffff35;margin:10px 0 14px;height:5px;width:100%}
+.guide progress::-webkit-progress-bar{background:#ffffff30}
+.guide progress::-webkit-progress-value{background:var(--gold)}
+.guide progress::-moz-progress-bar{background:var(--gold)}
+.readout{display:flex;align-items:baseline;gap:5px;font-size:11px;color:#fae8c6;white-space:nowrap}
+#leftTime{font:600 18px var(--mono);color:white}
+.guide p{font-size:14px;line-height:1.5;color:#f1f2e9;margin:8px 0 15px;max-width:74ch}
+.guide select{display:none;color:var(--ink)}
+.guideActions{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.guideActions .solid{color:#17332c;background:#ffcf7e;border-color:transparent}
+.guideActions .solid:hover{background:#ffdd9e}
+.guideActions .bordered{color:white;border-color:#ffffff55;background:none}
+.guideActions .bordered:hover{background:#ffffff17}
+#guideHint{font-size:12px;color:#f8e9c8}
+.programme p{font-size:13px;line-height:1.5;margin:14px 0 0;color:var(--muted)}
+.programme .steps span small{display:block;font-weight:500;margin-top:2px}
+.programme .steps{gap:0;margin-top:14px}
+.programme .steps button{padding:9px 7px}
+.programme .steps button[aria-pressed=true] i{background:var(--accent)}
+.following .score-heading{border-top:0;padding-top:0;justify-content:center}
+.following #phase{font-size:14px;text-align:center;margin-bottom:5px}
+.sixteenths{grid-column:1/-1}
+.staves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 10px}
+.sixteenths .slot:nth-child(even) b{font-weight:500;color:var(--muted)}
+.sixteenths .slot:nth-child(4n+2) b{font-weight:750;color:var(--ink)}
+.sixteenths .slot span{font-size:13px}
+.sixteenths .slot span sup{font-size:9px}
+@media(max-width:900px){
+ .guide select{display:block;max-width:55%;font-size:12px;padding:6px}
+}
+@media(max-width:660px){
+ .guide{padding:15px}.guide .panel-top{gap:5px;flex-wrap:wrap}.guide .eyebrow{font-size:10px}
+ .readout{font-size:10px}#leftTime{font-size:15px}
+ .guide #partTitle{display:none}.guide select{width:100%;max-width:100%;font-size:14px}
+ .guide .guideActions{gap:9px}.guideActions button{font-size:12px;padding:9px 10px}
+ .guide p{font-size:13px}.feature{padding:12px 14px}.feature span{font-size:20px}.feature strong{font-size:12px}
+ .guide progress{margin:10px 0}.following #phase{font-size:11px}
+ .sixteenths .slot.current span{padding:2px 1px}
+}
+
 </style>
 </head>
 <body>
@@ -346,11 +396,11 @@ dialog .modes{margin:18px 0}
       return {string:+m[1],fret:+m[2],tech:m[3],midi:base[+m[1]]+Number(m[2])};
     });
   }
-  function pluck(events,time,length,acoustic=false,previous=[]) {
+  function pluck(events,time,length,acoustic=false,previous=[],quick=false) {
     events.forEach((n,i)=>{
       const last=previous.find(a=>a.string===n.string);
       const vol=(n.tech==='h'||n.tech==='p' ? .149 : .218)/Math.sqrt(events.length);
-      struck(time+i*.011,hz(n.midi),Math.max(.38,length),vol,n.tech==='b'?2:0,n.tech==='s'?(last?last.midi-n.midi:-2):0,acoustic?'acoustic':'clean');
+      struck(time+i*.011,hz(n.midi),Math.max(quick&&n.tech!=='b' ? .17 : .38,length),vol,n.tech==='b'?2:0,n.tech==='s'?(last?last.midi-n.midi:-2):0,acoustic?'acoustic':'clean');
     });
   }
   function sequence(events) {
@@ -860,6 +910,179 @@ dialog .modes{margin:18px 0}
     'D 4:0+1:5 - - 1:3 1:2 - 1:0 - | D 2:3 - 4:0+1:0 - 1:2 - 2:3 - | G 6:3 . 2:3+1:3 - 2:0+1:0 . 2:3+1:3 . | A 5:0 . 2:2+1:0 . 1:5 1:3 1:0 . | D 4:0 3:2 2:3 1:2 1:5 - . . | G 6:3 . 2:3 1:3 1:7 1:5 1:3 . | A 5:0 2:2 1:0 1:2 1:0 2:2 3:2 . | D 4:0 . 3:2+2:3+1:2 - - - - -');
 
   window.FRET_STUDIES.push(...studies);
+})();
+
+</script>
+<script>
+// Each study is four connected four-bar phrases and a complete sixteen-bar solo.
+// Phrase blocks pair each example with a response. The finale models the piece once.
+(() => {
+  const group='Advanced · Guided sessions';
+  function study(id,title,key,feel,goal,tip,challenge,parts,final) {
+    const units=feel==='16ths'?16:8;
+    const stages=parts.map(([name,min,bpm,guide,raw])=>{
+      const bars=raw.split('|').map(line=>{
+        const [chord,...notes]=line.trim().split(/\s+/);
+        if(notes.length!==units)throw Error(id+' '+name+' '+chord+' rhythm');
+        return {chord,tab:notes.join(' ')};
+      });
+      return {name,min,bpm,guide,bars};
+    });
+    const bars=stages.flatMap(stage=>stage.bars);
+    const [min,bpm,guide]=final;
+    stages.push({name:'Full performance',min,bpm,guide,bars});
+    for(const stage of stages){
+      stage.passes=stage.min*stage.bpm/(stage.bars.length*4);
+      if(!Number.isInteger(stage.passes)||(stage!==stages.at(-1)&&stage.passes%2))throw Error('Incomplete response in '+id);
+    }
+    const minutes=stages.reduce((sum,x)=>sum+x.min,0);
+    window.FRET_STUDIES.push({id,title,key,minutes,units,stages,bars,tip,challenge,goal,
+      track:'knopfler',section:group,bpm,swing:feel==='swing'});
+  }
+
+  study('K72','Midnight on the wire','Em','straight',
+    'Keep a dry bass pulse under a syncopated lead. Build four independent parts into a 16-bar fingerstyle performance at 96 BPM.',
+    'Use a clean sound. Rest the edge of your palm near the bridge on just the wound strings. Let the treble notes ring past each short bass note.',
+    'Play the whole piece twice without losing the bass on beat three. On your last pass, move the first treble attack of each bar an eighth note later.',
+    [
+    ['Split the hands',2,64,'Tap four steady beats with your foot. First play only the low strings with your thumb. Add the treble answers on the offbeats without moving that pulse.',`
+      Em 6:0 3:0 4:2 2:0 6:0 3:2 4:2 3:0 |
+      C 5:3 3:0 4:2 2:1 5:3 2:3 4:2 2:1 |
+      G 6:3 3:0 4:0 2:0 6:3 1:3 4:0 2:3 |
+      D 4:0 3:2 5:0 2:3 4:0 1:2 5:0 1:0`],
+    ['Displace the pinch',2,80,'Pinch bass and melody together on one. Leave the gap on the next offbeat, then pop the upper pair on the “and” of two. Keep your wrist quiet.',`
+      Em 6:0+1:3 . 4:2 3:0+2:0 6:0 1:2 4:2+1:0 2:3 |
+      C 5:3+1:0 . 4:2 3:0+2:1 5:3 1:3 4:2+1:0 2:1 |
+      Am 5:0+1:0 . 4:2 3:2+2:1 5:0 2:3 4:2+2:1 3:2 |
+      B7 5:2+1:2 . 4:1 3:2+2:0 5:2 1:2 4:1+2:0 .`],
+    ['Carry the melody',2,80,'Take the high E string up to fret seven over the open bass. Shift your whole hand for C. Shorten beat four to get back to the low position for G.',`
+      Em 6:0+1:7 2:8 4:5 1:5 6:0+1:3 2:5 4:5 1:3 |
+      C 5:3+1:3 2:5 4:5 1:5 5:3+1:3 2:5 4:5 . |
+      G 6:3+1:3 2:3 4:0 2:0 6:3+3:0 2:3 4:0 1:2 |
+      D 4:0+1:2 1:3h 5:0 1:2 4:0+2:3 3:2 5:0 .`],
+    ['Break the pattern',2,96,'Let the thumb drop out on beat two of the first bar. Hammer onto G2 with the fretting hand. Bring the bass back exactly on three and leave the last offbeat silent.',`
+      Am 5:0+2:1 3:0 3:2h 2:1 5:0 1:0 4:2 2:3 |
+      C 5:3+1:0 2:1 4:2 3:0+2:1 5:3 2:3 4:2 1:0 |
+      B7 5:2+1:2 2:0 4:1 3:2 5:2+2:0 3:2 4:1 4:2s |
+      Em 6:0+3:0+2:0 - 4:2 1:3 6:0+1:0 - 4:2 .`]
+    ],[4,96,'Hear the full piece once, then take the lead. Count through the rests before bar 13. On later passes keep the thumb even as you bring the melody forward.']);
+
+  study('K73','Bends on the backbeat','A','swing',
+    'Tune whole-step bends against fixed notes, carry pairs of sixths through a swung blues and land on the third of each new chord.',
+    'For a whole-step bend, fret with the ring finger and support it with two fingers behind. Rotate the wrist. Mute the string at the top before releasing it.',
+    'Compare every bent note with the straight target. Play two passes without a pitch wobble, then add narrow vibrato only after you arrive.',
+    [
+    ['Match the pitch',2,64,'Hear B5 first. Bend G7 from D to that same E, then sound both together on beat four. Listen for a single pitch. Repeat the idea five frets higher for D7.',`
+      A7 2:5 - 3:7b - - . 3:7b+2:5 - |
+      A7 2:5 . 3:7b - 3:7 3:5 3:6h . |
+      D7 2:10 - 3:12b - - . 3:12b+2:10 - |
+      A7 3:9 3:7s 3:5 3:6h 2:5 - . .`],
+    ['Sixths in motion',2,80,'Catch G and high E with thumb and middle. Brush the side of a fretting finger against B to silence it. Move the two notes as a pair and keep the short side of the swing late.',`
+      A7 3:6+1:5 - . 3:8+1:7 3:9+1:9 - 3:6+1:5 . |
+      D7 3:7+1:7 . 3:9+1:9 3:11+1:10 - 3:9+1:9 3:7+1:7 . |
+      E7 3:9+1:9 . 3:11+1:11 3:13+1:12 - 3:11+1:11 3:9+1:9 . |
+      A7 3:9+1:9 3:8+1:7 3:6+1:5 - 2:8 2:5p 3:6 .`],
+    ['Aim at the thirds',2,96,'Play just the first note of each bar and sing C♯, F♯, G♯, C♯. Add the connecting runs. Ease up on the pickup so the next downbeat sounds decisive.',`
+      A7 3:6 - 2:5 2:8 1:5 . 2:5 2:6 |
+      D7 2:7 - 1:5 2:7 3:7 . 1:5 1:3 |
+      E7 1:4 - 2:5 3:7 3:9s 3:7 3:5 . |
+      A7 3:6 - 2:5 1:5 2:8b - 1:5 .`],
+    ['Trade short answers',4,88,'Use the B-string bend as a question. Reply with clipped double-stops, then wait through the rests. On the second cycle, make the answer much quieter.',`
+      D7 . 2:8b - 1:5 2:7 3:7 3:5 . |
+      A7 3:6+2:5 . . 3:6+2:5 1:8 1:5p 2:8 . |
+      E7 3:7+2:9 - 1:7 2:9 3:9 3:7 3:5 3:6h |
+      A7 2:5 - 3:7b+2:5 - 3:6+1:5 - . .`]
+    ],[4,96,'Play all four phrases with a long–short swing. On every pass compare the bar-one unison with the one in the last bar. Vary your volume while keeping the pitch steady.']);
+
+  study('K74','The rolling crossing','D','16ths',
+    'Drive a country-rock line with three picking fingers against four subdivisions. Cross strings, change position and keep the accents off the grid at 112 BPM.',
+    'On the three thin strings use thumb, index and middle. Keep the fingers close to the strings. Count “one e and a” while letting the thumb move through the beat.',
+    'Play two clean choruses. For the third, make the highest note of each roll twice as loud without speeding up the next thumb attack.',
+    [
+    ['Three against four',2,80,'Group each bar as 3 + 3 + 3 + 3 + 4 sixteenths. Start each group with the thumb. The first four groups begin on 1, the “a” of 1, the “and” of 2 and the “e” of 3.',`
+      D 3:2 2:3 1:2 3:2 2:3 1:2 3:2 2:3 1:2 3:2 2:3 1:2 3:2 2:3 1:2 2:3 |
+      G 3:0 2:0 1:3 3:0 2:0 1:3 3:0 2:0 1:3 3:0 2:0 1:3 3:0 2:0 1:3 2:0 |
+      A 3:2 2:2 1:0 3:2 2:2 1:0 3:2 2:2 1:0 3:2 2:2 1:0 3:2 2:2 1:0 2:2 |
+      D 3:2 2:3 1:2 3:2 2:3 1:2 3:2 2:3 1:0 3:2 2:3 1:2 2:3 - . .`],
+    ['Reverse the roll',2,96,'Reverse direction at the high note. The index plays B on the way back down. On beat three, pull the high note down to the lower fret before crossing back.',`
+      Bm 3:4 2:3 1:2 2:3 3:4 2:3 1:2 2:3 1:5 1:2p 2:3 3:4 2:3 - . . |
+      G 3:4 2:3 1:3 2:3 3:4 2:3 1:3 2:3 1:5 1:3p 2:3 3:4 2:3 - . . |
+      D 3:2 2:3 1:2 2:3 3:2 2:3 1:2 2:3 1:3 1:2p 2:3 3:2 2:3 - . . |
+      A 3:2 2:2 1:0 2:2 3:2 2:2 1:0 2:2 1:3 1:0p 2:2 3:2 2:2 - . .`],
+    ['Race the open string',4,88,'Use the open high E at the end of each run to buy a position change. Hear it as a passing note. Look at the new G-string fret before your thumb arrives.',`
+      D 3:2 2:3 1:2 1:0p 3:7 2:7 1:5 1:0p 3:7 2:7 1:5 2:7 3:7 - 1:0 - |
+      A 3:6 2:5 1:5 1:0p 3:2 2:2 1:0 2:2 3:2 2:2 1:0 2:2 3:2 - 1:0 - |
+      G 3:4 2:3 1:3 1:0p 3:7 2:8 1:7 1:0p 3:7 2:8 1:7 2:8 3:7 - 1:0 - |
+      D 3:7 2:7 1:5 1:0p 3:2 2:3 1:2 2:3 3:2 2:3 1:2 1:0p 2:3 - . .`],
+    ['Snap and release',4,104,'Pinch two strings on beat one. Cut the sound by touching both with your picking fingers. Enter the run on the last sixteenth of beat one, then let beat four breathe.',`
+      G 3:4+1:3 . . 3:4 2:3 1:3 2:3 3:4 2:3 1:5 1:3p 2:3 3:4 - . . |
+      D 3:2+1:2 . . 3:2 2:3 1:2 2:3 3:2 2:3 1:3 1:2p 2:3 3:2 - . . |
+      A7 3:2+1:3 . . 3:2 2:2 1:3 2:2 3:2 2:2 1:3 1:0p 2:2 3:2 - . . |
+      D 3:2+1:2 . . 3:2 2:3 1:2 1:3h 1:2p 2:3 3:2 4:4 4:2p 4:0 - - .`]
+    ],[4,112,'Hold the first roll steady for four bars. Release your left hand during the open E shifts. On later passes mute the middle strings as soon as the melody moves on.']);
+
+  study('K75','Last train in D minor','Dm','16ths',
+    'Build a solo across three neck positions. Answer a low motif an octave higher, thread fast arpeggios through the changes and bring a sustained bend home at 112 BPM.',
+    'Give long notes the strongest attack. Use the pad of the thumb on the lower strings and let the fingertips pull through the upper strings. Sing the next target before shifting.',
+    'Play the opening and ending exactly. Change the middle eight bars on every pass, landing on the C♯ over A7 and resolving it up to D.',
+    [
+    ['Shape the question',2,80,'Start on D at the fifth fret of the A string. Leave space after the climb to F. On the last A7, hold the C♯ at G6 and hear where it wants to go.',`
+      Dm 5:5 - 4:3 4:5h 4:7 - 3:5 3:7s 2:6 - - - . . 3:7 3:5 |
+      Bb 4:8 - 3:7 2:6 2:8h 2:6p 3:7 - 4:8 - - . 3:5 3:7h 2:6 . |
+      Gm 4:5 - 3:3 3:5h 3:7s 2:6 2:8 - 1:6 - 2:8 2:6 3:7 - . . |
+      A7 4:7 - 3:6 2:5 1:5 1:8 1:5p 2:8 2:5 - 3:7 3:6p - - . .`],
+    ['Answer an octave up',4,88,'Begin at G7, one octave above the first D. Shift your index to high E10 so your little finger can reach E13. In bar three follow the slide into fret 12 with your whole hand, then release tension for the trip back.',`
+      Dm 3:7 - 2:6 2:8h 1:5 - 1:8 1:10s 1:13 - - - . . 1:10 1:8 |
+      F 2:10 - 1:8 1:10 1:13 - 1:10 1:8 2:10 3:10 2:10 1:8 1:13 - . . |
+      C 2:8 2:10h 2:12s - 1:12 1:10 2:13 2:12 3:12 - 2:13 1:12 1:8 - . . |
+      A7 1:9 - 1:12 1:9p 2:10 2:8 3:9 3:6 2:5 1:5 2:8 2:5 3:6 - - .`],
+    ['Connect the inversions',4,96,'Hold each three-note shape just long enough to hear its outline. Play each bar’s first eight notes softly and accent the higher answer on beat three. Watch the third finger during bar four.',`
+      Dm 3:7 2:6 1:5 2:6 3:7 2:6 1:5 1:8 1:10 2:10 3:10 2:10 1:10 - 1:8 . |
+      C 3:9 2:8 1:8 2:8 3:9 2:8 1:8 1:10 1:12 2:13 3:12 2:13 1:12 - 1:10 . |
+      Bb 3:7 2:6 1:6 2:6 3:7 2:6 1:6 1:8 1:10 2:11 3:10 2:11 1:10 - 1:8 . |
+      A7 3:6 2:5 1:5 2:5 3:6 2:5 1:5 1:8 1:9 2:10 3:9 2:8 1:9 - 1:12 .`],
+    ['Bend into the cadence',4,104,'Bend high E13 from F up to G. Stop the bend at pitch, then play the straight G at fret 15 to check it. In bar three, aim the B13 bend at D. Make the last D last two beats.',`
+      Gm 1:13b - - - 1:15 - . . 1:13 1:10 2:11 3:12 2:11 - . . |
+      Bb 2:11 1:10 1:13 1:10p 2:11 - 3:10 3:12h 2:11 1:10 1:13 1:10 2:11 - . . |
+      A7 2:13b - - - 2:14 - 1:12 1:9 2:10 3:12 3:9 2:10 1:9 - - . |
+      Dm 1:10 - 1:13 1:10p 2:10 3:10 3:9 3:7s 3:7 - - - - - - -`]
+    ],[4,112,'Play the low question and its high answer as one sentence. Save your loudest note for bar 13. After the first response, improvise through the middle eight bars using the same target notes.']);
+})();
+
+
+// A new task for the middle and final third of each section.
+(() => {
+  const cues = {
+    K72:[
+      ['Play only bass and the last two treble notes of each bar. Keep the missing notes going silently in your head.', 'Restore the full pattern. Try two cycles looking only at your thumb. Listen for a steady, soft quarter-note pulse.'],
+      ['Shorten the pinches with your fretting hand. Leave the bass notes just as long as before.', 'Reverse the balance. Play the first pinch softly and accent only the upper pair after beat two.'],
+      ['Practice the high notes alone. Sing the first three notes on the high E string in bar one, B, A and G.', 'Bring the thumb back. Look ahead to C as the first bar ends and use the rest in bar two for the shift to G.'],
+      ['After the hammer-on in bar one, land on the open A without looking down. Feel the silent thumb stroke on two.', 'Take the last B7 slide into the E minor pinch. Play the last beat lightly enough to hear the rest before the loop starts.'],
+      ['Carry the opening pulse under the displaced pinches. Let bar nine sound like a new voice entering above the bass.', 'Move the first treble note of each bar to the next offbeat, replacing any note there. Keep the last Em ending intact.']
+    ],
+    K73:[
+      ['Leave out the fixed B-string note on the final beat. Sing the target while you bend. On the next cycle bring it back and compare.', 'Approach the pitch more slowly. If you hear two notes pulsing against each other, adjust the bend until they merge.'],
+      ['Play only the upper note in each pair. Slide the fretting hand to the next shape during the silence.', 'Restore both voices. Clip each pair on beat one and give the pairs on beat three a wider, singing sound.'],
+      ['Mute the pickups with the right hand. Land on each third with the softest attack you can still hear above the bass.', 'Play your own two-note pickup into each bar. Keep C♯, F♯, G♯ and C♯ on the downbeats.'],
+      ['Use the same bend twice, once with a sharp attack and once with a gradual rise. Finish both at A.', 'Take away the final double-stop in bar two. Answer the gap with a short A major phrase of your own.'],
+      ['Let the first eight bars sound restrained. Bring the melody forward on the four chord thirds starting in bar nine.', 'Use only your ear to place the closing bend. On the last pass, hold the final sixth through beat four.']
+    ],
+    K74:[
+      ['Accent only the first note of each three-note group. Keep tapping quarters even when the thumb falls between taps.', 'Keep the roll, but move the accent to every numbered beat. A different finger will carry the pulse each time.'],
+      ['Quiet the thumb and bring out the index finger on the B string. Let its repeated notes connect the two directions.', 'Play the pull-offs as loudly as the picked notes. Keep your fretting fingertip clear of the neighboring B string.'],
+      ['Use just beats one and two, then mute the strings. Check that your index finger arrives behind the new fret before the thumb strikes.', 'Put beats three and four back in. Remove any extra open-string noise by touching the high E as you land.'],
+      ['Count the two silent sixteenths after the pinch out loud. Keep the thumb poised just above G until the last subdivision of beat one.', 'Try a much quieter pinch and a louder run. Keep the two pull-offs in the final descent even.'],
+      ['Let the upper line lead through the reverse rolls. Keep counting through the open strings in bars nine to twelve.', 'On the last passes, switch accents between the thumb and the middle finger without shifting the beat.']
+    ],
+    K75:[
+      ['Mute the quick notes. Play the first attack of each bar and the notes held for a beat or longer. Sing the gaps.', 'Bring the sixteenths back underneath the sustained melody. Make C♯ in bar four pull toward the next D.'],
+      ['Connect high E10 to E13 without stretching from the low position. Aim your eyes at fret ten as the slide starts.', 'Match the attack of the low question on the high strings. Keep the last C♯ warm and quiet before the next entrance.'],
+      ['Reduce the line to beats one and three. Check each pair of chord shapes before filling the sixteenths back in.', 'Keep beats one and two quiet. Let the top note on three jump out of the texture, then damp the strings in the final rest.'],
+      ['Compare the bent G with fret 15 again. If the bent note falls flat before you mute it, shorten the hold and try again.', 'Make the D over A7 resolve down to C♯ before returning to D minor. Add vibrato only to the final held D.'],
+      ['Improvise in bars five to twelve. Land on the first written note of each chord and keep the last four bars as written.', 'Play from memory. Build toward the high G in bar 13. Keep the final D ringing for two full beats before lifting your hand.']
+    ]
+  };
+  for(const lesson of window.FRET_STUDIES) if(cues[lesson.id])lesson.coaching=cues[lesson.id];
 })();
 
 </script>
@@ -1909,7 +2132,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const fmt=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const key='fretroom.studio.v2';
-const state={last:'K1',saved:[],records:{},sessions:[],tempos:{}};
+const state={guides:{},last:'K1',saved:[],records:{},sessions:[],tempos:{}};
 try {
   const prior=JSON.parse(localStorage.getItem(key));
   if(prior) Object.assign(state,prior);
@@ -1927,20 +2150,22 @@ function persist(){
 function link(id){return '#lesson/'+encodeURIComponent(id);}
 function nextStudy(s){
   const list=programs[s.track], position=list.indexOf(s);
+  if(s.stages&&!list[position+1])return list.find(x=>x.stages);
   return list[position+1]||list.find(x=>!state.records[x.id]?.done)||list[0];
 }
 const markButton=(id,large=false)=>`<button class="bookmark ${large?'hero-save':''}" data-save="${id}" aria-label="Save lesson" aria-pressed="${state.saved.includes(id)}">${icon('save')}${large?(state.saved.includes(id)?'Saved':'Save'):''}</button>`;
-const row=s=>`<div class="row"><a href="${link(s.id)}"><span class="miniart ${s.track}"></span><span class="rowtext"><strong>${esc(s.title)}</strong><small>${tracks[s.track]} · ${esc(s.section)}</small></span><span class="rowmeta">${state.records[s.id]?.done?icon('check'):(s.drill?'Quiz':s.bpm+' BPM')}</span></a>${markButton(s.id)}</div>`;
+const row=s=>`<div class="row"><a href="${link(s.id)}"><span class="miniart ${s.track}"></span><span class="rowtext"><strong>${esc(s.title)}</strong><small>${tracks[s.track]} · ${esc(s.section)}${s.stages?' · '+s.minutes+' min':''}</small></span><span class="rowmeta">${state.records[s.id]?.done?icon('check'):(s.drill?'Quiz':s.bpm+' BPM')}</span></a>${markButton(s.id)}</div>`;
 const listHTML=items=>`<div class="rows">${items.map(row).join('')}</div>`;
 let filter={track:'',text:'',onlySaved:false,section:''},libraryHash='';
-function library(track) {
+function library(track,advanced=false) {
   if(!Object.prototype.hasOwnProperty.call(tracks,track))track='';
   if(libraryHash!==location.hash){
-    filter={track,text:'',onlySaved:false,section:''};libraryHash=location.hash;
+    filter={track,text:'',onlySaved:false,section:advanced?index.get('K72').section:''};libraryHash=location.hash;
   }
   const sections=Array.from(new Set(programs[track]?.map(x=>x.section)||[]));
   desk.innerHTML=`<div class="page-title"><h1>Lesson library</h1><p>${studies.length} lessons · Six tracks</p></div>
     <div class="covers">${Object.entries(tracks).map(([id,n])=>`<a class="cover ${id}" href="#library/${id}" ${track===id?'aria-current="true"':''}><strong>${n}</strong><small>${programs[id].length} lessons</small></a>`).join('')}</div>
+    ${(!track||track==='knopfler') ? `<a class="feature" href="${advanced?'#library/knopfler':'#library/knopfler/advanced'}"><span>${icon('pick')} ${advanced?'All Knopfler lessons':'Advanced Knopfler'}</span><strong>${advanced?'Back to the full track':'4 guided sessions · 12–18 min'} ${icon('arrow')}</strong></a>`:''}
     <div class="filters"><label class="search">${icon('search')}<input type="search" id="search" aria-label="Search lessons" placeholder="Find a song, technique or lesson" value="${esc(filter.text)}"></label>
     ${track?' <a class="bordered" href="#library">All tracks '+icon('close')+'</a>':''}
     ${sections.length>1?`<select id="section" aria-label="Lesson group"><option value="">All groups</option>${sections.map(x=>`<option ${filter.section===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
@@ -1956,7 +2181,7 @@ function results(){
   const found=(filter.track?programs[filter.track]:studies).filter(s=>{
     if(filter.onlySaved&&!state.saved.includes(s.id))return false;
     if(filter.section&&filter.section!==s.section)return false;
-    const text=[tracks[s.track],s.title,s.section,s.goal,s.tip,s.key,s.id,s.track==='garcia'?'Ruben':''].join(' ').toLowerCase();
+    const text=[tracks[s.track],s.title,s.section,s.goal,s.tip,s.key,s.id,s.minutes,s.stages?.map(x=>x.name+' '+x.guide).join(' '),s.track==='garcia'?'Ruben':''].join(' ').toLowerCase();
     return words.every(w=>text.includes(w));
   });
   $('#results').innerHTML=`<div class="result-head"><h2>${tracks[filter.track]||'All tracks'}</h2><span aria-live="polite">${found.length} lesson${found.length===1?'':'s'}</span></div>`+
@@ -1989,7 +2214,10 @@ const modeNames=['Listen','Echo','Solo'];
 const modeDescriptions=['Follow the moving notes. Tap any column to hear it on its own.','Hear the phrase once, then answer it over the same changes.','Play the written part or improvise. The band leaves the lead to you.'];
 const SN=['','e','B','G','D','A','E'];
 const technique={h:'hammer-on',p:'pull-off',s:'slide',b:'whole-step bend'};
+let bars=[],units=8,guide=null;
 function lessonScreen(s) {
+  bars=s.stages?s.stages[0].bars:s.bars;
+  units=s.units||8;
   lesson=s;
   state.last=s.id;persist();
   tempo=state.tempos[s.id]||s.bpm;
@@ -1997,29 +2225,32 @@ function lessonScreen(s) {
   const last=state.records[s.id];
   desk.innerHTML=`<section class="hero ${s.track}">
     <div class="hero-text">
-      <div class="kicker"><a href="#library/${s.track}">${icon('back')} ${tracks[s.track]}</a><span>·</span> Lesson ${pos+1} of ${program.length}</div>
+      <div class="kicker"><a href="#library/${s.track}${s.stages?'/advanced':''}">${icon('back')} ${tracks[s.track]}</a><span>·</span> ${s.stages?'Advanced · '+s.minutes+' min':'Lesson '+(pos+1)+' of '+program.length}</div>
       <h1>${esc(s.title)}</h1>
       <p>${esc(s.goal)}</p>
     </div>
     <div class="hero-actions">${markButton(s.id,true)}<a href="${link(next.id)}" class="next">Next lesson ${icon('arrow')}</a></div>
   </section>
+  ${s.track==='knopfler'&&!s.stages?`<a href="#library/knopfler/advanced" class="feature"><span>${icon('pick')} Advanced Knopfler</span><strong>4 guided sessions · 12–18 min ${icon('arrow')}</strong></a>`:''}
   <div class="layout">
-    <div class="left">${s.drill?'<section class="panel drill-room" id="drill"></section>':playerHTML()}</div>
+    <div class="left">${s.stages?guidePanel(s):''}${s.drill?'<section class="panel drill-room" id="drill"></section>':playerHTML()}</div>
     <aside class="right">
-      <section class="panel routine"><div class="panel-top"><h2>Five-minute session</h2><button class="plain" id="resetTimer" aria-label="Reset practice timer">${icon('reset')}</button></div>
+      ${s.stages?guideList(s):`<section class="panel routine"><div class="panel-top"><h2>Five-minute session</h2><button class="plain" id="resetTimer" aria-label="Reset practice timer">${icon('reset')}</button></div>
         <div class="clock"><output id="timer">5:00</output><button class="bordered" id="timerButton">Start timer</button></div>
         <progress id="timebar" value="0" max="300"></progress>
         <div class="steps">${(s.drill?['Read the cue','Finish a round','Retry from memory']:['Hear the phrase','Answer the phrase','Play on your own']).map((label,i)=>`<button data-step="${i}" aria-pressed="${i===0}"><i>${i+1}</i><span>${label}</span><small>${i===0?'1':'2'} min</small></button>`).join('')}</div>
-      </section>
+      </section>`}
       <section class="panel coach"><div class="eyebrow">${icon('pick')} Technique cue</div><p>${esc(s.tip)}</p><div class="eyebrow">Try this</div><p>${esc(s.challenge)}</p></section>
       <section class="panel checkin"><h2>How did it go?</h2><p id="best">${last?.done?'Completed · play it again whenever you like.':last?'Scheduled for another pass.':'Save a take to track your progress.'}</p>
         <div class="actions"><button class="solid" id="complete">${icon('check')} Got it</button><button class="bordered" id="revisit">Revisit</button></div>
       </section>
     </aside>
   </div>
-  <section class="further"><div class="result-head"><h2>Up next in ${tracks[s.track]}</h2><a href="#library/${s.track}" class="link">View track ${icon('arrow')}</a></div>${listHTML([...program.slice(pos+1),...program.slice(0,pos)].slice(0,3))}</section>`;
+  <section class="further"><div class="result-head"><h2>Up next in ${tracks[s.track]}</h2><a href="#library/${s.track}${s.stages?'/advanced':''}" class="link">View track ${icon('arrow')}</a></div>${listHTML([...program.slice(pos+1),...program.slice(0,pos)].slice(0,3))}</section>`;
+  if(!s.stages){
   $('#timerButton').onclick=toggleTimer;
   $('#resetTimer').onclick=()=>{pauseTimer();elapsed=0;showTime();};
+  }
   $('#complete').onclick=()=>logTake(true);
   $('#revisit').onclick=()=>logTake(false);
   if(s.drill) {
@@ -2027,8 +2258,9 @@ function lessonScreen(s) {
       logTake(score/total>=.9,Math.round(10*score/total));
     });
   } else {
-    tabs=s.bars.map(b=>b.tab.trim().split(/\s+/).map(sound.parse));
-    drawTab();wireMusic();setMode(0);
+    wireMusic();setMode(0);
+    if(s.stages)guide=guidedSession(s);
+    else loadBars(bars);
   }
 }
 function seconds(){
@@ -2056,11 +2288,11 @@ function logTake(done,score){
   pauseTimer();stopMusic();
   const id=lesson.id,previous=state.records[id]||{};
   const take={time:Date.now(),done,attempts:(previous.attempts||0)+1};
-  if(!lesson.drill)take.bestBpm=Math.max(previous.bestBpm||0,done?tempo:0);
+  if(!lesson.drill&&!guide)take.bestBpm=Math.max(previous.bestBpm||0,done?tempo:0);
   if(score!=null||previous.bestScore!=null)take.bestScore=Math.max(score||0,previous.bestScore||0);
   state.records[id]=take;
   if(elapsed>0)state.sessions.push({id,time:take.time,seconds:Math.round(elapsed)});
-  elapsed=0;showTime();persist();
+  elapsed=0;if(!guide)showTime();persist();
   $('#best').innerHTML=(score!=null?'Best score '+take.bestScore+'/10. ':'')+(done?'Saved. <a class="link" href="'+link(nextStudy(lesson).id)+'">Next lesson →</a>':'Saved for another pass.');
   notify(done?'Lesson complete':'Added to your practice history');
 }
@@ -2076,24 +2308,34 @@ function playerHTML(){
       <button class="plain clean" id="clean">${icon('check')} Clean take +4</button>
     </div>
     <div class="mix">${[['loop','Loop',looping],['band','Band',band],['click','Click',click],['count','Count in',countIn]].map(([id,n,v])=>`<label><input type="checkbox" id="${id}" ${v?'checked':''}>${n}</label>`).join('')}</div>
-    <div class="score-heading"><span id="phase" role="status">Ready</span><select id="focus" aria-label="Choose bars to practice"><option value="-1">Whole phrase</option>${s.bars.map((b,i)=>`<option value="${i}">Bar ${i+1} · ${esc(b.chord)}</option>`).join('')}</select></div>
+    <div class="score-heading"><span id="phase" role="status">Ready</span><select id="focus" aria-label="Choose bars to practice"></select></div>
     <div id="score"></div>
     <div class="score-foot"><span id="detail"></span><button id="tabhelp" class="link">How to read tab</button></div>
-    <div id="legend" hidden>Read left to right. The thin high e string is on top. A number is a fret, 0 is an open string, and stacked numbers ring together. A dot under the strings marks a rest. The letters h, p, s and b mark a hammer-on, pull-off, slide and whole-step bend.</div>
+    <div id="legend" hidden>Read left to right. The thin high e string is on top. A number is a fret, 0 is an open string, and stacked numbers ring together. A dot under the strings marks a rest. The letters h, p, s and b mark a hammer-on, pull-off, slide and whole-step bend. Sixteenth-note bars count four subdivisions per beat, shown as 1 e &amp; a.</div>
   </section>
   <section class="panel fretpanel"><div class="panel-top"><h2>On the neck</h2><span id="fretlabel"></span></div>
   <div id="neck" aria-label="Current fingering"></div></section>`;
+}
+function loadBars(list){
+  bars=list;barFocus=-1;
+  $('#focus').innerHTML=`<option value="-1">Whole phrase</option>${bars.map((b,i)=>`<option value="${i}">Bar ${i+1} · ${esc(b.chord)}</option>`).join('')}`;
+  tabs=bars.map(b=>b.tab.trim().split(/\s+/).map(sound.parse));
+  drawTab();
+  $('#score').scrollTop=0;
 }
 function drawTab(){
   const score=$('#score');
   score.innerHTML=tabs.map((bar,i)=>{
     const cols=bar.map((chord,j)=>{
+      const count=j%(units/4)===0?String(Math.floor(j/(units/4))+1):(units===16?['','e','&amp;','a'][j%4]:'&amp;');
+      const fraction=units===16?['','e of ','and of ','a of '][j%4]:(j%2?'and of ':'');
       const label=chord.map(n=>SN[n.string]+' '+n.fret+' '+(technique[n.tech]||'')).join(', ')||'Hold or rest';
       const notes=chord.map(n=>`<span style="top:${(n.string-1)*20}%">${n.fret}${n.tech?'<sup>'+n.tech+'</sup>':''}</span>`).join('');
-      return `<button class="slot" data-note="${i*8+j}" aria-label="Bar ${i+1}, count ${j%2?'and of ':''}${Math.floor(j/2)+1}, ${label}"><b>${j%2?'&amp;':j/2+1}</b><i>${notes}</i><small>${lesson.bars[i].tab.trim().split(/\s+/)[j]==='.'?'·':''}</small></button>`;
-    }).join('');
-    return `<div class="measure" data-bar="${i}"><div class="chord"><strong>${esc(lesson.bars[i].chord)}</strong><small>${String(i+1).padStart(2,'0')}</small></div>
-      <div class="staff"><div class="strings">${SN.slice(1).map(n=>'<span>'+n+'</span>').join('')}</div>${cols}</div></div>`;
+      return `<button class="slot" data-note="${i*units+j}" aria-label="Bar ${i+1}, count ${fraction}${Math.floor(j/(units/4))+1}, ${label}"><b>${count}</b><i>${notes}</i><small>${bars[i].tab.trim().split(/\s+/)[j]==='.'?'·':''}</small></button>`;
+    });
+    const staff=group=>`<div class="staff"><div class="strings">${SN.slice(1).map(n=>'<span>'+n+'</span>').join('')}</div>${group.join('')}</div>`;
+    return `<div class="measure ${units===16?'sixteenths':''}" data-bar="${i}"><div class="chord"><strong>${esc(bars[i].chord)}</strong><small>${String(i+1).padStart(2,'0')}</small></div>
+      <div class="staves">${staff(cols.slice(0,8))}${units===16?staff(cols.slice(8)):''}</div></div>`;
   }).join('');
   const first=tabs.flat().findIndex(slot=>slot.length);
   showNote(Math.max(first,0));
@@ -2103,8 +2345,8 @@ function showNote(i){
   if(!col)return;
   $('.slot.current')?.classList.remove('current');
   col.classList.add('current');
-  const bar=Math.floor(i/8),notes=tabs[bar][i%8],symbol=lesson.bars[bar].tab.trim().split(/\s+/)[i%8];
-  const label=notes.map(n=>SN[n.string]+n.fret+' '+sound.name(n.midi)+(n.tech?' '+technique[n.tech]:'')).join(' · ');
+  const bar=Math.floor(i/units),notes=tabs[bar][i%units],symbol=bars[bar].tab.trim().split(/\s+/)[i%units];
+  const label=notes.map(n=>SN[n.string]+n.fret+' '+sound.name(n.midi)+(n.tech==='b'?' → '+sound.name(n.midi+2):'')+(n.tech?' '+technique[n.tech]:'')).join(' · ');
   $('#detail').textContent=label||(symbol==='-'?'Let it ring':'Rest');
   if(symbol==='-')return;
   $('#fretlabel').textContent=notes.map(n=>sound.name(n.midi)).join(' · ')||'Rest';
@@ -2157,7 +2399,7 @@ function wireMusic(){
   $('#focus').onchange=e=>{
     barFocus=Number(e.target.value);
     $$('.measure').forEach((m,i)=>{m.hidden=barFocus>=0&&i!==barFocus;});
-    showNote(Math.max(0,barFocus)*8);
+    showNote(Math.max(0,barFocus)*units);
     if(playing)startMusic();
   };
   $('#tabhelp').onclick=()=>{$('#legend').hidden=!$('#legend').hidden;};
@@ -2165,27 +2407,54 @@ function wireMusic(){
     const slot=e.target.closest('[data-note]');
     if(!slot)return;
     stopMusic();const i=Number(slot.dataset.note);showNote(i);
-    const ac=sound.init();sound.pluck(tabs[Math.floor(i/8)][i%8],ac.currentTime+.02,1.3,lesson.track==='acoustic');
+    const ac=sound.init(),bar=tabs[Math.floor(i/units)];
+    sound.pluck(bar[i%units],ac.currentTime+.02,1.3,lesson.track==='acoustic',bar[i%units-1]||[]);
   };
 }
 function changeTempo(amount){
-  tempo=clamp(tempo+amount,35,200);state.tempos[lesson.id]=tempo;persist();
+  tempo=clamp(tempo+amount,35,200);if(!guide)state.tempos[lesson.id]=tempo;persist();
   $('#bpm').textContent=tempo;
   if(playing)startMusic();
 }
 
 let playing=false,scheduler,frames=[],raf;
 function stopMusic(){
+  if(guide?.active)guide.pause();
   playing=false;
   clearInterval(scheduler);cancelAnimationFrame(raf);frames=[];sound.stop();
-  if($('#play')){$('#play').innerHTML=icon('play')+' Play';$('#phase').textContent='Ready';}
+  if($('#play')){$('#play').innerHTML=icon('play')+(lesson?.stages?' Practice':' Play');$('#phase').textContent='Ready';}
+}
+function tickLength(j,beat){
+  return beat*(lesson.swing?(j%2?1/3:2/3):4/units);
+}
+function soundSlot(t,beat,j,bar,slot,previous,playLead,backing,metronome){
+  const drumSlot=j*8/units;
+  if(metronome&&drumSlot%2===0)sound.tick(t,j===0);
+  if(backing&&Number.isInteger(drumSlot))sound.backing(t,bar.chord,drumSlot,beat);
+  let length=tickLength(j,beat);
+  if(playLead&&slot.length){
+    const raw=bar.tab.trim().split(/\s+/);
+    for(let k=j+1;k<units&&raw[k]==='-';k++)length+=tickLength(k,beat);
+    sound.pluck(slot,t,length*(units===16?1.48:1.85),lesson.track==='acoustic',previous,units===16);
+  }
+}
+function follow(idx) {
+  showNote(idx);
+  if(barFocus!==-1||idx%8)return;
+  const area=$('#score'),staff=$('[data-note="'+idx+'"]').closest('.staff');
+  const outer=area.getBoundingClientRect(),inner=staff.getBoundingClientRect();
+  if(idx===0)area.scrollTop=0;
+  else if(inner.bottom>outer.bottom+1||inner.top<outer.top){
+    area.scrollTop+=inner.top-outer.top-28;
+  }
 }
 function startMusic(){
   stopMusic();const ac=sound.init();playing=true;
+  if(guide)$('.player').scrollIntoView({block:'start'});
   $('#play').innerHTML=icon('stop')+' Stop';
   const beat=60/tempo;
-  const start=barFocus<0?0:barFocus*8;
-  const end=barFocus<0?tabs.length*8:start+8;
+  const start=barFocus<0?0:barFocus*units;
+  const end=barFocus<0?tabs.length*units:start+units;
   let t=ac.currentTime+.055,idx=start,intro=countIn?4:0,answer=false,previous=[],finished=false;
   passCount=1;
   function queue(){
@@ -2195,17 +2464,10 @@ function startMusic(){
         frames.push({t,status:'Count in · '+(5-intro)});
         t+=beat;intro--;continue;
       }
-      const b=Math.floor(idx/8),j=idx%8,slot=tabs[b][j];
-      const interval=beat*(lesson.swing?(j%2?1/3:2/3):.5);
-      if(click&&j%2===0)sound.tick(t,j===0);
-      if(band)sound.backing(t,lesson.bars[b].chord,j,beat);
-      if(mode!==2&&!answer&&slot.length){
-        let duration=interval;
-        const raw=lesson.bars[b].tab.trim().split(/\s+/);
-        for(let n=j+1;n<8&&raw[n]==='-';n++)duration+=beat*(lesson.swing?(n%2?1/3:2/3):.5);
-        sound.pluck(slot,t,duration*1.85,lesson.track==='acoustic',previous);
-        previous=slot;
-      }
+      const b=Math.floor(idx/units),j=idx%units,slot=tabs[b][j];
+      const interval=tickLength(j,beat);
+      soundSlot(t,beat,j,bars[b],slot,previous,mode!==2&&!answer,band,click);
+      if(slot.length)previous=slot;
       frames.push({t,idx,status:(answer||mode===2?'Your turn':'Listen')+' · Bar '+(b+1)+' of '+tabs.length+' · Take '+passCount});
       idx++;t+=interval;
       if(idx===end){
@@ -2221,30 +2483,192 @@ function startMusic(){
       const f=frames.shift();
       if(f.finish){stopMusic();$('#phase').textContent='Take complete';return;}
       $('#phase').textContent=f.status;
-      if(f.idx!==undefined){
-        showNote(f.idx);
-        if(f.idx%8===0&&tabs.length>2&&barFocus===-1){
-          const m=$('[data-bar="'+Math.floor(f.idx/8)+'"]');
-          const area=$('#score');
-          area.scrollTop=m.offsetTop;
-        }
-      }
+      if(f.idx!==undefined)follow(f.idx);
     }
     if(playing)raf=requestAnimationFrame(paint);
   }
   queue();scheduler=setInterval(queue,35);raf=requestAnimationFrame(paint);
 }
+function guidePanel(s){
+  return `<section class="panel guide">
+    <div class="panel-top"><div class="eyebrow" id="partNo"></div><div class="readout"><span id="leftTime"></span> left</div></div>
+    <progress id="guideBar" value="0" max="${s.minutes*60}"></progress>
+    <div class="panel-top"><h2 id="partTitle"></h2><select id="partPicker" aria-label="Choose section">${s.stages.map((x,i)=>`<option value="${i}">${i+1} · ${esc(x.name)}</option>`).join('')}</select></div>
+    <p id="partCue"></p>
+    <div class="guideActions"><button class="solid" id="guidedPlay"></button><button class="bordered" id="restartGuide" aria-label="Restart guided session">${icon('reset')} Restart</button><span id="guideHint"></span></div>
+  </section>`;
+}
+function guideList(s) {
+  return `<section class="panel routine programme">
+    <h2>${s.minutes}-minute session</h2>
+    <div class="steps">${s.stages.map((x,i)=>`<button data-part="${i}"><i>${i+1}</i><span>${esc(x.name)}<small>${x.bars.length} bars · ${x.bpm} BPM</small></span><small>${x.min} min</small></button>`).join('')}</div>
+    <p>Each section opens with four clicks. Listen once, then answer. For the full performance, hear all 16 bars once and take the lead for the remaining passes.</p>
+    <p>Choose any section to work on it at your own speed with Practice. The guided session uses the listed tempos.</p>
+  </section>`;
+}
+// Count time in played bars, independent of editor focus, screen refresh and count-ins.
+function scheduleFor(s) {
+  const plan=[];
+  let start=0;
+  s.stages.forEach((part,k)=>{
+    const beat=60/part.bpm;
+    const grid=part.bars.map(b=>b.tab.split(/\s+/).map(sound.parse));
+    for(let pass=0;pass<part.passes;pass++){
+      const answer=k===s.stages.length-1?pass>0:pass%2===1;
+      part.bars.forEach((bar,b)=>{
+        const elapsed=start+(pass*part.bars.length+b)*beat*4;
+        plan.push({k,pass,b,bar,beat,elapsed,answer,grid:grid[b]});
+      });
+    }
+    start+=part.min*60;
+  });
+  return plan;
+}
+function guidedSession(s){
+  const plan=scheduleFor(s),total=s.minutes*60;
+  let at=clamp(Number(state.guides[s.id])||0,0,plan.length);
+  let part=-1,active=false,stamp=0,accum=0;
+  const action=$('#guidedPlay'),hint=$('#guideHint'),picker=$('#partPicker');
+  const controls=['.player-heading','.helper','.transport','.mix','#focus'];
+  function remember(){
+    state.guides[s.id]=at;
+    persist();
+  }
+  function counter(time){
+    $('#guideBar').value=time;
+    const left=fmt(Math.ceil(Math.max(0,total-time-1e-6)));
+    if($('#leftTime').textContent!==left)$('#leftTime').textContent=left;
+  }
+  function paintButtons(){
+    const done=at===plan.length;
+    action.innerHTML=active?'Ⅱ &nbsp; Pause session':icon('play')+(done?' Play again':at>0?' Resume session':' Start '+s.minutes+' min');
+    $('#restartGuide').hidden=at===0&&!active;
+    hint.textContent=active?'':done?'Session finished · Log your take below.':at>0?'From section '+(plan[at].k+1)+' · Bar '+(plan[at].b+1):'Auto-advance · Four-count lead-in';
+    controls.forEach(sel=>{$(sel).hidden=active;});
+    $('.player').classList.toggle('following',active);
+  }
+  function display(k){
+    const section=s.stages[k];
+    part=k;
+    picker.value=String(k);
+    $('#partNo').textContent='Section '+(k+1)+' / 5 · '+section.min+' min · '+section.bpm+' BPM';
+    $('#partTitle').textContent=section.name;
+    $('#partCue').textContent=section.guide;
+    $$('[data-part]').forEach((el,i)=>el.setAttribute('aria-pressed',k===i));
+    tempo=section.bpm;
+    $('#bpm').textContent=tempo;
+    loadBars(section.bars);
+  }
+  function jump(k){
+    stopMusic();
+    at=plan.findIndex(x=>x.k===k);
+    display(k);counter(plan[at].elapsed);remember();paintButtons();
+    if(innerWidth<901) $('.guide').scrollIntoView({block:'start'});
+  }
+  function pause(){
+    active=false;
+    if(stamp)accum+=Math.max(0,sound.init().currentTime-stamp);
+    stamp=0;
+    if(accum>=1) {
+      state.sessions.push({id:s.id,time:Date.now(),seconds:Math.round(accum)});
+      accum=0;
+    }
+    counter(plan[at]?.elapsed??total);
+    remember();paintButtons();
+  }
+  function begin(){
+    stopMusic();
+    if(at===plan.length)at=0;
+    const ac=sound.init();
+    active=playing=true;
+    display(plan[at].k);
+    counter(plan[at].elapsed);paintButtons();
+    follow(plan[at].b*units);
+    $('.guide').scrollIntoView({block:'start'});
+    const initialBar=at;
+    let cursor=at,t=ac.currentTime+.08,idx=0,intro=4,previous=[],endQueued=false;
+    function queue(){
+      while(active&&!endQueued&&t<ac.currentTime+.18){
+        const q=plan[cursor];
+        if(!q){frames.push({t,finish:true});endQueued=true;break;}
+        if(intro){
+          sound.tick(t,intro===4);
+          frames.push({t,cursor,intro:5-intro});
+          t+=q.beat;intro--;continue;
+        }
+        const slot=q.grid[idx];
+        soundSlot(t,q.beat,idx,q.bar,slot,previous,!q.answer,true,click);
+        if(slot.length)previous=slot;
+        frames.push({t,cursor,idx});
+        t+=tickLength(idx,q.beat);
+        if(++idx===units){
+          cursor++;idx=0;
+          if(plan[cursor]?.b===0)previous=[];
+          if(plan[cursor]&&plan[cursor].k!==q.k)intro=4;
+        }
+      }
+    }
+    function paint(){
+      while(frames.length&&frames[0].t<=ac.currentTime){
+        const f=frames.shift();
+        if(f.finish){
+          at=plan.length;
+          stopMusic();$('#phase').textContent='Performance complete';
+          notify('Performance complete. Choose Got it or Revisit to log your take.');
+          return;
+        }
+        const q=plan[f.cursor],section=s.stages[q.k];
+        if(part!==q.k)display(q.k);
+        if(at!==f.cursor){at=f.cursor;remember();}
+        if(f.intro){
+          if(stamp){accum+=Math.max(0,f.t-stamp);stamp=0;}
+          counter(q.elapsed);
+          $('#phase').textContent='Count in · '+f.intro+' / 4';
+          hint.textContent=(q.answer?'Your turn':'Listen')+' · '+section.bpm+' BPM';
+          continue;
+        }
+        if(!stamp)stamp=f.t;
+        const status=q.answer?'Your turn':'Listen';
+        if(!f.idx){
+          if(!q.b||f.cursor===initialBar){
+            const round=Math.floor(q.pass*3/section.passes);
+            const prompt=round&&s.coaching[q.k][round-1];
+            $('#partCue').textContent=prompt||section.guide;
+          }
+          hint.textContent=status+' · Pass '+(q.pass+1)+' of '+section.passes;
+          $('#phase').textContent=status+' · Bar '+(q.b+1)+' of '+section.bars.length+' · '+section.bpm+' BPM';
+        }
+        const offset=s.swing?Math.floor(f.idx/2)+(f.idx%2)*2/3:f.idx*4/units;
+        counter(q.elapsed+offset*q.beat);
+        follow(q.b*units+f.idx);
+      }
+      if(active)raf=requestAnimationFrame(paint);
+    }
+    queue();scheduler=setInterval(queue,35);raf=requestAnimationFrame(paint);
+  }
+  action.onclick=()=>active?stopMusic():begin();
+  $('#restartGuide').onclick=()=>jump(0);
+  picker.onchange=()=>jump(Number(picker.value));
+  $$('[data-part]').forEach((el,i)=>el.onclick=()=>jump(i));
+  display(plan[at]?.k??4);
+  if(plan[at])follow(plan[at].b*units);
+  counter(plan[at]?.elapsed??total);paintButtons();
+  return {get active(){return active;},pause};
+}
+
+
 function dispose(){
   stopMusic();pauseTimer();elapsed=0;mode=0;barFocus=-1;
+  guide=null;
   if(typeof releaseDrill==='function')releaseDrill();
   releaseDrill=null;lesson=null;
 }
 function render(){
   dispose();
-  const [route,id]=location.hash.slice(1).split('/');
+  const [route,id,view]=location.hash.slice(1).split('/');
   const section=['library','progress'].includes(route)?route:'practice';
   $$('nav a').forEach(a=>{if(a.hash==='#'+section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(section==='library')library(id||'');
+  if(section==='library')library(id||'',id==='knopfler'&&view==='advanced');
   else if(section==='progress')progress();
   else lessonScreen(index.get(route==='lesson'?id:state.last)||index.get('K1'));
   document.title=(lesson?.title||(section==='library'?'Lesson library':'My progress'))+' · Fretroom';
@@ -2269,10 +2693,11 @@ desk.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&!e.repeat&&!$('#toolkit').open&&$('#play')&&['MAIN','BODY'].includes(e.target.tagName)){
-    e.preventDefault();$('#play').click();
+    e.preventDefault();if(guide?.active)stopMusic();else $('#play').click();
   }
 });
 window.addEventListener('hashchange',render);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&guide?.active)stopMusic();});
 window.addEventListener('pagehide',()=>{stopMusic();pauseTimer();});
 $('#tools').onclick=()=>{stopMusic();window.openTools();};
 render();
