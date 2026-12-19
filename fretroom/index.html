@@ -275,6 +275,46 @@ dialog .modes{margin:18px 0}
  .sixteenths .slot.current span{padding:2px 1px}
 }
 
+
+/* Picking instructions in the four long Knopfler sessions. */
+.guide #handCue{margin-top:-4px;padding-top:10px;border-top:1px solid #ffffff28;font-size:13px;line-height:1.48}
+#handCue b{color:var(--gold);margin-right:5px}
+.digit-T{--finger:#a13d1d}
+.digit-I{--finger:#00655d}
+.digit-M{--finger:#624295}
+.pickKey,.fingerLegend,.fingerLegend strong,.digit,.fingerScore .slot small{display:flex;align-items:center}
+.pickKey{gap:6px 18px;flex-wrap:wrap;justify-content:space-between;padding:9px 11px;border-radius:7px;background:#f1efe6;margin-bottom:10px}
+.fingerLegend{gap:14px}
+.fingerLegend strong{gap:5px;font:600 13px var(--sans)}
+.digit{font:700 12px/1 var(--mono);background:var(--finger);color:white;justify-content:center;border-radius:5px;height:19px;width:19px}
+#pickNow{font:600 13px/1.35 var(--sans);color:#26483e}
+.fingerScore .slot{height:170px;grid-template-rows:26px 1fr 35px}
+.fingerScore .slot small{padding:8px 1px 0;gap:1px;justify-content:center;color:#4a5a51;font-weight:bold;line-height:1}
+.fingerScore .slot small .digit{flex:0 1 18px;min-width:0}
+.fingerScore .slot small .digit:not(:only-child){font-size:11px;border-radius:4px}
+.fingerScore .slot span[class]{color:var(--finger)}
+.fingerScore .slot.current span[class]{color:white;background-color:var(--finger)}
+.fingerScore .slot span[class] sup{color:inherit}
+.fingerScore .strings{margin-top:-9px}
+#score.fingerScore{max-height:458px}
+@container (max-width:319px){
+  .fingerScore .slot small .digit:not(:only-child){font-size:10px}
+}
+.fingerScore .staff{container-type:inline-size}
+@media(max-width:1130px){
+  .pickKey{display:grid;grid-template-columns:1fr;justify-items:start}
+  #pickNow{min-height:18px}
+}
+@media(max-width:660px){
+  .guide #handCue{font-size:12px}
+  .fingerLegend{width:100%;justify-content:space-between;gap:3px}
+  .fingerLegend strong{font-size:12px;gap:4px}
+  #pickNow{font-size:11px;min-height:15px}
+  .pickKey{padding:8px}
+  #score.fingerScore{max-height:407px}
+  .fingerScore .slot small .digit:not(:only-child){font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -332,8 +372,8 @@ dialog .modes{margin:18px 0}
     return gain;
   }
   function struck(t,frequency,seconds,volume,bend=0,slide=0,style='clean') {
-    const gain=envelope(t,volume,seconds);
-    const harmonics=style==='bass'?[1,.24]:style==='acoustic'?[.76,.4,.24,.16,.11,.055]:[.87,.28,.17,.08,.04];
+    const gain=envelope(t,volume,seconds,style==='legato' ? .024 : .004);
+    const harmonics=style==='thumb'?[.94,.22,.11,.05,.018]:style==='legato'?[.9,.19,.08,.025]:style==='bass'?[1,.24]:style==='acoustic'?[.76,.4,.24,.16,.11,.055]:[.87,.28,.17,.08,.04];
     harmonics.forEach((amp,i)=>{
       const partial=ac.createOscillator();
       const f=frequency*(i+1)*(1+i*i*.00006);
@@ -396,11 +436,12 @@ dialog .modes{margin:18px 0}
       return {string:+m[1],fret:+m[2],tech:m[3],midi:base[+m[1]]+Number(m[2])};
     });
   }
-  function pluck(events,time,length,acoustic=false,previous=[],quick=false) {
+  function pluck(events,time,length,acoustic=false,previous=[],quick=false,hand) {
     events.forEach((n,i)=>{
       const last=previous.find(a=>a.string===n.string);
       const vol=(n.tech==='h'||n.tech==='p' ? .149 : .218)/Math.sqrt(events.length);
-      struck(time+i*.011,hz(n.midi),Math.max(quick&&n.tech!=='b' ? .17 : .38,length),vol,n.tech==='b'?2:0,n.tech==='s'?(last?last.midi-n.midi:-2):0,acoustic?'acoustic':'clean');
+      const tone=hand===''?'legato':hand?.[i]==='T'?'thumb':acoustic?'acoustic':'clean';
+      struck(hand ? time : time+i*.011,hz(n.midi),Math.max(quick&&n.tech!=='b' ? .17 : .38,length),vol,n.tech==='b'?2:0,n.tech==='s'?(last?last.midi-n.midi:-2):0,tone);
     });
   }
   function sequence(events) {
@@ -969,7 +1010,7 @@ dialog .modes{margin:18px 0}
 
   study('K73','Bends on the backbeat','A','swing',
     'Tune whole-step bends against fixed notes, carry pairs of sixths through a swung blues and land on the third of each new chord.',
-    'For a whole-step bend, fret with the ring finger and support it with two fingers behind. Rotate the wrist. Mute the string at the top before releasing it.',
+    'For a whole-step bend, brace the note with two extra fingertips on your fretting hand. Turn that wrist and mute the string at pitch before you release the bend.',
     'Compare every bent note with the straight target. Play two passes without a pitch wobble, then add narrow vibrato only after you arrive.',
     [
     ['Match the pitch',2,64,'Hear B5 first. Bend G7 from D to that same E, then sound both together on beat four. Listen for a single pitch. Repeat the idea five frets higher for D7.',`
@@ -1031,12 +1072,12 @@ dialog .modes{margin:18px 0}
       Bb 4:8 - 3:7 2:6 2:8h 2:6p 3:7 - 4:8 - - . 3:5 3:7h 2:6 . |
       Gm 4:5 - 3:3 3:5h 3:7s 2:6 2:8 - 1:6 - 2:8 2:6 3:7 - . . |
       A7 4:7 - 3:6 2:5 1:5 1:8 1:5p 2:8 2:5 - 3:7 3:6p - - . .`],
-    ['Answer an octave up',4,88,'Begin at G7, one octave above the first D. Shift your index to high E10 so your little finger can reach E13. In bar three follow the slide into fret 12 with your whole hand, then release tension for the trip back.',`
+    ['Answer an octave up',4,88,'Begin at G7, one octave above the first D. Shift your fretting hand to high E10 so you can reach E13 without stretching. In bar three follow the slide into fret 12 with your whole hand, then release tension for the trip back.',`
       Dm 3:7 - 2:6 2:8h 1:5 - 1:8 1:10s 1:13 - - - . . 1:10 1:8 |
       F 2:10 - 1:8 1:10 1:13 - 1:10 1:8 2:10 3:10 2:10 1:8 1:13 - . . |
       C 2:8 2:10h 2:12s - 1:12 1:10 2:13 2:12 3:12 - 2:13 1:12 1:8 - . . |
       A7 1:9 - 1:12 1:9p 2:10 2:8 3:9 3:6 2:5 1:5 2:8 2:5 3:6 - - .`],
-    ['Connect the inversions',4,96,'Hold each three-note shape just long enough to hear its outline. Play each bar’s first eight notes softly and accent the higher answer on beat three. Watch the third finger during bar four.',`
+    ['Connect the inversions',4,96,'Hold each three-note shape just long enough to hear its outline. Play each bar’s first eight notes softly and accent the higher answer on beat three. Watch the M–I–M run on high E in bar four.',`
       Dm 3:7 2:6 1:5 2:6 3:7 2:6 1:5 1:8 1:10 2:10 3:10 2:10 1:10 - 1:8 . |
       C 3:9 2:8 1:8 2:8 3:9 2:8 1:8 1:10 1:12 2:13 3:12 2:13 1:12 - 1:10 . |
       Bb 3:7 2:6 1:6 2:6 3:7 2:6 1:6 1:8 1:10 2:11 3:10 2:11 1:10 - 1:8 . |
@@ -1070,7 +1111,7 @@ dialog .modes{margin:18px 0}
     K74:[
       ['Accent only the first note of each three-note group. Keep tapping quarters even when the thumb falls between taps.', 'Keep the roll, but move the accent to every numbered beat. A different finger will carry the pulse each time.'],
       ['Quiet the thumb and bring out the index finger on the B string. Let its repeated notes connect the two directions.', 'Play the pull-offs as loudly as the picked notes. Keep your fretting fingertip clear of the neighboring B string.'],
-      ['Use just beats one and two, then mute the strings. Check that your index finger arrives behind the new fret before the thumb strikes.', 'Put beats three and four back in. Remove any extra open-string noise by touching the high E as you land.'],
+      ['Use just beats one and two, then mute the strings. Check that your fretting hand reaches the new position before the thumb strikes.', 'Put beats three and four back in. Remove any extra open-string noise by touching the high E as you land.'],
       ['Count the two silent sixteenths after the pinch out loud. Keep the thumb poised just above G until the last subdivision of beat one.', 'Try a much quieter pinch and a louder run. Keep the two pull-offs in the final descent even.'],
       ['Let the upper line lead through the reverse rolls. Keep counting through the open strings in bars nine to twelve.', 'On the last passes, switch accents between the thumb and the middle finger without shifting the beat.']
     ],
@@ -1084,6 +1125,107 @@ dialog .modes{margin:18px 0}
   };
   for(const lesson of window.FRET_STUDIES) if(cues[lesson.id])lesson.coaching=cues[lesson.id];
 })();
+
+// Right-hand score, one token per time slot, ordered from bass to treble.
+// T, I and M in a single token are simultaneous. _ means no new pluck.
+(() => {
+  const patterns={
+    K72:[
+      'T I T M T I T I', 'T I T M T M T M',
+      'T I T M T M T I', 'T I T M T M T M',
+      'TM _ T IM T M TM I', 'TM _ T IM T M TM I',
+      'TM _ T IM T M TM I', 'TM _ T IM T M TM _',
+      'TM I T M TM I T M', 'TM I T M TM I T _',
+      'TM I T I TI M T M', 'TM _ T M TM I T _',
+      'TM I _ M T M T I', 'TM I T IM T M T M',
+      'TM I T I TM I T _', 'TIM _ T M TM _ T _'
+    ],
+    K73:[
+      'I _ T _ _ _ TI _', 'I _ T _ T I _ _',
+      'I _ T _ _ _ TI _', 'T _ I _ M _ _ _',
+      'TM _ _ TM TM _ TM _', 'TM _ TM TM _ TM TM _',
+      'TM _ TM TM _ TM TM _', 'TM TM TM _ I _ T _',
+      'T _ I M I _ I M', 'I _ M I T _ M I',
+      'M _ I T _ I T _', 'T _ I M I _ M _',
+      '_ I _ M I T I _', 'TI _ _ TI M _ I _',
+      'TI _ M I T I T _', 'I _ TI _ TM _ _ _'
+    ],
+    K74:[
+      'T I M T I M T I M T I M T I M I',
+      'T I M T I M T I M T I M T I M I',
+      'T I M T I M T I M T I M T I M I',
+      'T I M T I M T I M T I M I _ _ _',
+      'T I M I T I M I M _ I T I _ _ _',
+      'T I M I T I M I M _ I T I _ _ _',
+      'T I M I T I M I M _ I T I _ _ _',
+      'T I M I T I M I M _ I T I _ _ _',
+      'T I M _ T I M _ T I M I T _ M _',
+      'T I M _ T I M I T I M I T _ M _',
+      'T I M _ T I M _ T I M I T _ M _',
+      'T I M _ T I M I T I M _ I _ _ _',
+      'TM _ _ T I M I T I M _ I T _ _ _',
+      'TM _ _ T I M I T I M _ I T _ _ _',
+      'TM _ _ T I M I T I M _ I T _ _ _',
+      'TM _ _ T I M _ _ M I T _ T _ _ _'
+    ],
+    K75:[
+      'T _ T _ T _ I _ M _ _ _ _ _ I T',
+      'T _ I M _ _ I _ T _ _ _ I _ M _',
+      'T _ I _ _ M I _ M _ I M T _ _ _',
+      'T _ I M I M _ I T _ I _ _ _ _ _',
+      'T _ I _ M _ I _ M _ _ _ _ _ I M',
+      'T _ I M I _ I M I T I M I _ _ _',
+      'T _ _ _ I M I M T _ I M I _ _ _',
+      'M _ I _ I M I T I M I M T _ _ _',
+      'T I M I T I M I M I T I M _ I _',
+      'T I M I T I M I M I T I M _ I _',
+      'T I M I T I M I M I T I M _ I _',
+      'T I M I T I M I M I T I M _ I _',
+      'M _ _ _ I _ _ _ I M I T I _ _ _',
+      'T I M _ I _ T _ T M I M I _ _ _',
+      'I _ _ _ I _ M I M I T I M _ _ _',
+      'M _ I _ M I T _ T _ _ _ _ _ _ _'
+    ]
+  };
+  const hints={
+    K72:[
+      'Keep T on the numbered beats. Answer with I on G and M on B. When the melody reaches high E, let I take B.',
+      'Use T + M for the wide pinch. On the “and” of two, pinch G and B with I + M while T gets ready for the bass.',
+      'Land T + M together and let I take the inside note. On the hammer-on in bar four, keep the picking hand still.',
+      'Leave space for the hammer and slide. Finish with T on low E, I on G and M on B, all at once.',
+      'Anchor the bass with T. Change from wide T + M pinches to close I + M pairs, then land T + I + M together in bar 16.'
+    ],
+    K73:[
+      'Sound the reference on B with I. Start the G-string bend with T, then use T + I together for the unison.',
+      'Pinch G with T and high E with M. Leave I hovering above B to keep the skipped string quiet.',
+      'Move T to G for the lower targets. Alternate I and M when the line stays on one treble string.',
+      'Use I for the opening bend. Pinch G and B with T + I, then widen to T + M on the last sixth.',
+      'Think in pairs. T + I plays adjacent G and B strings. T + M spans G and high E. Pick each bend once.'
+    ],
+    K74:[
+      'Roll T on G, I on B and M on high E. Cycle T–I–M five times and finish the first bar with I.',
+      'Play T–I–M–I twice. Use M to start the high pull-off and wait for the B string before picking with I again.',
+      'Let the fretting hand sound the open E after M. Move T into place for the next G-string note during that gap.',
+      'Snap T + M together, then return with T. In the last bar move M–I–T down the B, G and D strings.',
+      'Keep T–I–M compact during the rolls. Allow the pull-offs to sound without another pluck. Bring T and M together for the last four pinches.'
+    ],
+    K75:[
+      'Begin with T on the low D note. Move I to G and M to B. Play the hammer-ons, slides and pull-offs without picking again.',
+      'Shift T up to G, then to B. Alternate I and M on high E. Keep both relaxed through the slides.',
+      'Start each shape T–I–M–I. Alternate M–I–M for the three consecutive high E attacks, then come back to B with I.',
+      'Use M for the first bend and I for the reference pitch. Pick G9 with T and slide down to G7. Pluck the final D again with T.',
+      'Follow the melody up the neck with T. Switch to I and M for fast repeated notes and let the slides carry the sound between attacks.'
+    ]
+  };
+  for(const s of window.FRET_STUDIES){
+    if(!patterns[s.id])continue;
+    s.stages.forEach((stage,i)=>stage.hand=hints[s.id][i]);
+    s.bars.forEach((b,i)=>{
+      b.hand=patterns[s.id][i].split(' ').map(x=>x==='_'?'':x);
+    });
+  }
+})();
+
 
 </script>
 <script>
@@ -2296,6 +2438,23 @@ function logTake(done,score){
   $('#best').innerHTML=(score!=null?'Best score '+take.bestScore+'/10. ':'')+(done?'Saved. <a class="link" href="'+link(nextStudy(lesson).id)+'">Next lesson →</a>':'Saved for another pass.');
   notify(done?'Lesson complete':'Added to your practice history');
 }
+const pickingNames={T:'Thumb',I:'Index',M:'Middle'};
+const pickingStrings=['','high E','B','G','D','A','low E'];
+function pickBadges(hand){
+  return [...hand].map(f=>`<em class="digit digit-${f}">${f}</em>`).join('');
+}
+function pickingCue(notes,hand,symbol){
+  if(!notes.length)return symbol==='-'?'Let it ring':'Rest';
+  if(!hand)return technique[notes[0].tech]+' · no new pluck';
+  const pairs=notes.map((note,k)=>pickingNames[hand[k]]+' on '+pickingStrings[note.string]);
+  return (pairs.length>1?'Pinch · ':'')+pairs.join(' + ');
+}
+function pickingKey(){
+  return `<div class="pickKey">
+    <div class="fingerLegend">${Object.entries(pickingNames).map(([code,name])=>`<strong>${pickBadges(code)} ${name}</strong>`).join('')}</div>
+    <span id="pickNow"></span>
+  </div>`;
+}
 function playerHTML(){
   const s=lesson;
   return `<section class="panel player">
@@ -2309,9 +2468,10 @@ function playerHTML(){
     </div>
     <div class="mix">${[['loop','Loop',looping],['band','Band',band],['click','Click',click],['count','Count in',countIn]].map(([id,n,v])=>`<label><input type="checkbox" id="${id}" ${v?'checked':''}>${n}</label>`).join('')}</div>
     <div class="score-heading"><span id="phase" role="status">Ready</span><select id="focus" aria-label="Choose bars to practice"></select></div>
-    <div id="score"></div>
+    ${s.stages?pickingKey():''}
+    <div id="score"${s.stages?' class="fingerScore"':''}></div>
     <div class="score-foot"><span id="detail"></span><button id="tabhelp" class="link">How to read tab</button></div>
-    <div id="legend" hidden>Read left to right. The thin high e string is on top. A number is a fret, 0 is an open string, and stacked numbers ring together. A dot under the strings marks a rest. The letters h, p, s and b mark a hammer-on, pull-off, slide and whole-step bend. Sixteenth-note bars count four subdivisions per beat, shown as 1 e &amp; a.</div>
+    <div id="legend" hidden>${s.stages?'<b>Suggested picking hand</b> · T is thumb, I is index, M is middle. Letters under one beat sound together, from the lowest string to the highest. Tap any column to see which finger plays each string. A curved line means the fretting hand sounds the next note without another pluck. Pick a bend once, then push the string.<br><br>':''}Read left to right. The thin high e string is on top. A number is a fret, 0 is an open string, and stacked numbers ring together. A dot under the strings marks a rest. The letters h, p, s and b mark a hammer-on, pull-off, slide and whole-step bend. Sixteenth-note bars count four subdivisions per beat, shown as 1 e &amp; a.</div>
   </section>
   <section class="panel fretpanel"><div class="panel-top"><h2>On the neck</h2><span id="fretlabel"></span></div>
   <div id="neck" aria-label="Current fingering"></div></section>`;
@@ -2329,9 +2489,13 @@ function drawTab(){
     const cols=bar.map((chord,j)=>{
       const count=j%(units/4)===0?String(Math.floor(j/(units/4))+1):(units===16?['','e','&amp;','a'][j%4]:'&amp;');
       const fraction=units===16?['','e of ','and of ','a of '][j%4]:(j%2?'and of ':'');
+      const hand=bars[i].hand?.[j];
+      const symbol=bars[i].tab.trim().split(/\s+/)[j];
+      const cue=hand===undefined?'':pickingCue(chord,hand,symbol);
+      const bottom=hand?pickBadges(hand):symbol==='.'?'·':hand===''&&chord.length?'⌣':'';
       const label=chord.map(n=>SN[n.string]+' '+n.fret+' '+(technique[n.tech]||'')).join(', ')||'Hold or rest';
-      const notes=chord.map(n=>`<span style="top:${(n.string-1)*20}%">${n.fret}${n.tech?'<sup>'+n.tech+'</sup>':''}</span>`).join('');
-      return `<button class="slot" data-note="${i*units+j}" aria-label="Bar ${i+1}, count ${fraction}${Math.floor(j/(units/4))+1}, ${label}"><b>${count}</b><i>${notes}</i><small>${bars[i].tab.trim().split(/\s+/)[j]==='.'?'·':''}</small></button>`;
+      const notes=chord.map((n,k)=>`<span ${hand?'class="digit-'+hand[k]+'" ':''}style="top:${(n.string-1)*20}%">${n.fret}${n.tech?'<sup>'+n.tech+'</sup>':''}</span>`).join('');
+      return `<button class="slot" data-note="${i*units+j}" aria-label="Bar ${i+1}, count ${fraction}${Math.floor(j/(units/4))+1}, ${label}${cue?', '+cue:''}"><b>${count}</b><i>${notes}</i><small>${bottom}</small></button>`;
     });
     const staff=group=>`<div class="staff"><div class="strings">${SN.slice(1).map(n=>'<span>'+n+'</span>').join('')}</div>${group.join('')}</div>`;
     return `<div class="measure ${units===16?'sixteenths':''}" data-bar="${i}"><div class="chord"><strong>${esc(bars[i].chord)}</strong><small>${String(i+1).padStart(2,'0')}</small></div>
@@ -2346,6 +2510,7 @@ function showNote(i){
   $('.slot.current')?.classList.remove('current');
   col.classList.add('current');
   const bar=Math.floor(i/units),notes=tabs[bar][i%units],symbol=bars[bar].tab.trim().split(/\s+/)[i%units];
+  if(bars[bar].hand)$('#pickNow').textContent=pickingCue(notes,bars[bar].hand[i%units],symbol);
   const label=notes.map(n=>SN[n.string]+n.fret+' '+sound.name(n.midi)+(n.tech==='b'?' → '+sound.name(n.midi+2):'')+(n.tech?' '+technique[n.tech]:'')).join(' · ');
   $('#detail').textContent=label||(symbol==='-'?'Let it ring':'Rest');
   if(symbol==='-')return;
@@ -2408,7 +2573,7 @@ function wireMusic(){
     if(!slot)return;
     stopMusic();const i=Number(slot.dataset.note);showNote(i);
     const ac=sound.init(),bar=tabs[Math.floor(i/units)];
-    sound.pluck(bar[i%units],ac.currentTime+.02,1.3,lesson.track==='acoustic',bar[i%units-1]||[]);
+    sound.pluck(bar[i%units],ac.currentTime+.02,1.3,lesson.track==='acoustic',bar[i%units-1]||[],false,bars[Math.floor(i/units)].hand?.[i%units]);
   };
 }
 function changeTempo(amount){
@@ -2435,7 +2600,7 @@ function soundSlot(t,beat,j,bar,slot,previous,playLead,backing,metronome){
   if(playLead&&slot.length){
     const raw=bar.tab.trim().split(/\s+/);
     for(let k=j+1;k<units&&raw[k]==='-';k++)length+=tickLength(k,beat);
-    sound.pluck(slot,t,length*(units===16?1.48:1.85),lesson.track==='acoustic',previous,units===16);
+    sound.pluck(slot,t,length*(units===16?1.48:1.85),lesson.track==='acoustic',previous,units===16,bar.hand?.[j]);
   }
 }
 function follow(idx) {
@@ -2495,6 +2660,7 @@ function guidePanel(s){
     <progress id="guideBar" value="0" max="${s.minutes*60}"></progress>
     <div class="panel-top"><h2 id="partTitle"></h2><select id="partPicker" aria-label="Choose section">${s.stages.map((x,i)=>`<option value="${i}">${i+1} · ${esc(x.name)}</option>`).join('')}</select></div>
     <p id="partCue"></p>
+    <p id="handCue"><b>Picking hand</b> <span></span></p>
     <div class="guideActions"><button class="solid" id="guidedPlay"></button><button class="bordered" id="restartGuide" aria-label="Restart guided session">${icon('reset')} Restart</button><span id="guideHint"></span></div>
   </section>`;
 }
@@ -2502,7 +2668,7 @@ function guideList(s) {
   return `<section class="panel routine programme">
     <h2>${s.minutes}-minute session</h2>
     <div class="steps">${s.stages.map((x,i)=>`<button data-part="${i}"><i>${i+1}</i><span>${esc(x.name)}<small>${x.bars.length} bars · ${x.bpm} BPM</small></span><small>${x.min} min</small></button>`).join('')}</div>
-    <p>Each section opens with four clicks. Listen once, then answer. For the full performance, hear all 16 bars once and take the lead for the remaining passes.</p>
+    <p><b>Picking key</b> · T = thumb, I = index, M = middle. Pinch grouped letters together, low string to high. A curve means no new pluck.</p>\n    <p>Each section opens with four clicks. Listen once, then answer. For the full performance, hear all 16 bars once and take the lead for the remaining passes.</p>
     <p>Choose any section to work on it at your own speed with Practice. The guided session uses the listed tempos.</p>
   </section>`;
 }
@@ -2554,6 +2720,7 @@ function guidedSession(s){
     $('#partNo').textContent='Section '+(k+1)+' / 5 · '+section.min+' min · '+section.bpm+' BPM';
     $('#partTitle').textContent=section.name;
     $('#partCue').textContent=section.guide;
+    $('#handCue span').textContent=section.hand;
     $$('[data-part]').forEach((el,i)=>el.setAttribute('aria-pressed',k===i));
     tempo=section.bpm;
     $('#bpm').textContent=tempo;
@@ -2584,7 +2751,9 @@ function guidedSession(s){
     display(plan[at].k);
     counter(plan[at].elapsed);paintButtons();
     follow(plan[at].b*units);
-    $('.guide').scrollIntoView({block:'start'});
+    const panel=$('.guide'), firstStaff=$('.staff');
+    const fit=firstStaff.getBoundingClientRect().bottom-panel.getBoundingClientRect().top+32;
+    (fit>innerHeight ? $('#handCue') : panel).scrollIntoView({block:'start'});
     const initialBar=at;
     let cursor=at,t=ac.currentTime+.08,idx=0,intro=4,previous=[],endQueued=false;
     function queue(){
