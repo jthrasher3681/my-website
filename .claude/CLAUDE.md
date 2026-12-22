@@ -156,3 +156,27 @@ attached. Rules for that session:
 - **One post a day** (John, 2026-12-14: "Let's change to a daily post then";
   it began as one a week). Claude drafts them in weekly batches for John's
   approval and does not change the pace on its own.
+
+Getting seen (2026-12-22). John: "I want you to read about how to make viral X
+threads and put that into action", after the first post got 3 views in 12
+hours. The miss: on December 14 Claude said growth comes mostly from replies,
+then delivered a month of posts with no plan for anyone to see them. From now
+on, being found is part of the job:
+
+- **Every batch comes with a way to be seen:** when to post, whom to reply to
+  that day, and a place to note each post's views after 2 days.
+- **Write for a stranger who is scrolling.** The surprise is in the first line
+  and the first post is complete without the rest. Vary the shape from day to
+  day. Ask for nothing (likes, follows, replies, reposts). About one thread a
+  week; the rest are single posts.
+- **Pictures** are tall (1080 x 1350), readable at phone size, and add
+  something the words do not say. A fresh reader checks every post and picture
+  before John gets them.
+- **John posts and replies.** Claude's drafts are a starting point that John
+  puts in John's own words. Replies are typed by hand, never drafted for
+  pasting and never automated.
+- **No shortcuts:** no asking for or trading likes, no likes from a second
+  account, no bought followers, no tools that reply or follow.
+- **Never promise reach.** Say what is normal for an account this size, with
+  the source, and judge by the middle view count of recent posts. A claim about
+  how X spreads posts cites X's published code or a measured study.
